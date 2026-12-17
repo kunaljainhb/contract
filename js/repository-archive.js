@@ -68,18 +68,23 @@
     cell.colSpan = 9;
     cell.className = "repository-empty";
     cell.textContent = items.length ? "No matching contracts found." : "No archived contracts yet.";
-    function applyFilters() {
+    function applyFilters(resetPage = true) {
       const query = search.value.trim().toLowerCase();
       let visible = 0;
       for (const row of body.rows) {
         if (row === empty) continue;
-        row.hidden = !(row.dataset.search.includes(query) && (!typeFilter.value || row.dataset.type === typeFilter.value) && (!statusFilter.value || row.dataset.status === statusFilter.value));
-        if (!row.hidden) visible++;
+        const hidden = !(row.dataset.search.includes(query) && (!typeFilter.value || row.dataset.type === typeFilter.value) && (!statusFilter.value || row.dataset.status === statusFilter.value));
+        row.dataset.filteredOut = hidden ? "1" : "0";
+        row.hidden = hidden;
+        if (!hidden) visible++;
       }
       empty.hidden = visible > 0;
+      if (window.FNRCPagination) {
+        window.FNRCPagination.apply(body, { pageSize: 10, resetPage: Boolean(resetPage) });
+      }
     }
-    search.oninput = typeFilter.onchange = statusFilter.onchange = applyFilters;
-    applyFilters();
+    search.oninput = typeFilter.onchange = statusFilter.onchange = () => applyFilters(true);
+    applyFilters(true);
   }
   const open = indexedDB.open("fnrc-hr-prototype", 2);
   const scopeItems = list => role === "hr"

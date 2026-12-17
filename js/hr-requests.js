@@ -749,15 +749,33 @@
     {
       const search = document.querySelector(".hr-request-filters input");
       const status = document.querySelector(".hr-request-filters select");
-      function filter() {
+      const emptyRow = body.insertRow();
+      emptyRow.dataset.emptyRow = "1";
+      const emptyCell = emptyRow.insertCell();
+      emptyCell.colSpan = hr ? 7 : 8;
+      emptyCell.className = "repository-empty";
+      emptyCell.textContent = "No matching requests found.";
+      emptyRow.hidden = true;
+      function filter(resetPage = true) {
+        const q = (search?.value || "").trim().toLowerCase();
+        const st = status?.value || "";
         for (const row of body.rows) {
+          if (row === emptyRow) continue;
           const text = [row.textContent,row.dataset.title].join(" ").toLowerCase();
-          row.hidden = !text.includes(search.value.trim().toLowerCase()) ||
-            Boolean(status.value && status.value!==(row.dataset.status || "").trim());
+          const hidden = !text.includes(q) || Boolean(st && st!==(row.dataset.status || "").trim());
+          row.dataset.filteredOut = hidden ? "1" : "0";
+          row.hidden = hidden;
+        }
+        if (window.FNRCPagination) {
+          window.FNRCPagination.apply(body, { pageSize: 10, resetPage: Boolean(resetPage) });
+        } else {
+          const visible = Array.from(body.rows).some(r => r !== emptyRow && !r.hidden);
+          emptyRow.hidden = visible;
         }
       }
-      search.oninput = status.onchange = filter;
-      filter();
+      if (search) search.oninput = () => filter(true);
+      if (status) status.onchange = () => filter(true);
+      filter(true);
     }
   }
   if (!form) {

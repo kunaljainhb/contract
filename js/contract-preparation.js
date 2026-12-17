@@ -168,32 +168,40 @@
     }
     if (!items.length) {
       const row = body.insertRow();
+      row.dataset.emptyRow = "1";
       const cell = row.insertCell();
       cell.colSpan = 7;
       cell.textContent = holPage || dgPage ? "No contracts are available yet." : "No accepted requests yet.";
     }
     const emptyRow = body.insertRow();
+    emptyRow.dataset.emptyRow = "1";
     const emptyCell = emptyRow.insertCell();
     emptyCell.colSpan = 7;
     emptyCell.textContent = "No matching contracts found.";
     emptyRow.hidden = true;
-    function filter() {
+    function filter(resetPage = true) {
       const query = search.value.trim().toLowerCase();
       let visible = 0;
       for (const row of body.rows) {
-        if (row===emptyRow || !row.dataset.search) continue;
-        row.hidden = !(row.dataset.search.includes(query) &&
+        if (row===emptyRow || row.dataset.emptyRow==="1" || !row.dataset.search) continue;
+        const hidden = !(row.dataset.search.includes(query) &&
           (!statusFilter.value || row.dataset.status===statusFilter.value) &&
           (!typeFilter.value || row.dataset.type===typeFilter.value));
-        if (!row.hidden) visible++;
+        row.dataset.filteredOut = hidden ? "1" : "0";
+        row.hidden = hidden;
+        if (!hidden) visible++;
       }
       emptyRow.hidden = !items.length || visible>0;
+      if (window.FNRCPagination) {
+        window.FNRCPagination.apply(body, { pageSize: 10, resetPage: Boolean(resetPage) });
+      }
     }
-    search.oninput = statusFilter.onchange = typeFilter.onchange = filter;
+    search.oninput = statusFilter.onchange = typeFilter.onchange = () => filter(true);
     wrap.append(table);
     filterBody.append(wrap);
     section.append(filterBody);
     document.querySelector(".page-head").after(section);
+    filter(true);
   }
   const templateOptions = {
     "Employment Agreement":[["employment-standard","Employer agreement - Standard"]],

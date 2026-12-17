@@ -33,6 +33,9 @@
     return span;
   }
 
+  let page = 1;
+  const pageSize = 10;
+
   function paint() {
     const state = Store.load();
     const q = (search?.value || "").trim().toLowerCase();
@@ -41,27 +44,38 @@
       (!q || ((emp.id || "") + " " + (emp.name || "") + " " + (emp.email || "") + " " + (emp.createdDate || "")).toLowerCase().includes(q)) &&
       (!sf || (emp.status || "Active") === sf)
     );
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    page = Math.min(Math.max(1, page), totalPages);
+    const pageItems = list.slice((page - 1) * pageSize, page * pageSize);
+
     tbody.replaceChildren();
-    if (!list.length) {
+    if (!pageItems.length) {
       const tr = tbody.insertRow();
       const td = tr.insertCell();
       td.colSpan = 5;
       td.className = "repository-empty";
       td.textContent = "No matching employee records.";
-      return;
+    } else {
+      for (const emp of pageItems) {
+        const tr = tbody.insertRow();
+        tr.insertCell().textContent = emp.id || "—";
+        tr.insertCell().textContent = emp.name || "—";
+        tr.insertCell().textContent = emp.email || "—";
+        tr.insertCell().textContent = emp.createdDate || "—";
+        tr.insertCell().append(statusBadge(emp.status || "Active"));
+      }
     }
-    for (const emp of list) {
-      const tr = tbody.insertRow();
-      tr.insertCell().textContent = emp.id || "—";
-      tr.insertCell().textContent = emp.name || "—";
-      tr.insertCell().textContent = emp.email || "—";
-      tr.insertCell().textContent = emp.createdDate || "—";
-      tr.insertCell().append(statusBadge(emp.status || "Active"));
+    if (window.FNRCPagination) {
+      const host = window.FNRCPagination.ensureHost(tbody);
+      window.FNRCPagination.renderBar(host, list.length, page, pageSize, nextPage => {
+        page = nextPage;
+        paint();
+      });
     }
   }
 
-  if (search) search.oninput = paint;
-  if (statusFilter) statusFilter.onchange = paint;
+  if (search) search.oninput = () => { page = 1; paint(); };
+  if (statusFilter) statusFilter.onchange = () => { page = 1; paint(); };
   if (syncBtn) {
     syncBtn.onclick = () => {
       const res = Store.syncEmployees("HR");

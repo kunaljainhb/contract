@@ -228,38 +228,64 @@
 
   function renderPagination(host, total, page, pageSize, onPage) {
     if (!host) return;
+    if (window.FNRCPagination?.renderBar) {
+      window.FNRCPagination.renderBar(host, total, page, pageSize, onPage);
+      return;
+    }
     host.replaceChildren();
-    if (!total) return;
-    const totalPages = Math.max(1, Math.ceil(total / pageSize));
-    const current = Math.min(Math.max(1, page), totalPages);
-    const start = (current - 1) * pageSize + 1;
-    const end = Math.min(total, current * pageSize);
+    const size = Math.max(1, Number(pageSize) || 10);
+    const totalCount = Math.max(0, Number(total) || 0);
+    const totalPages = Math.max(1, Math.ceil(totalCount / size));
+    const current = totalCount ? Math.min(Math.max(1, page), totalPages) : 1;
+    const start = totalCount ? (current - 1) * size + 1 : 0;
+    const end = totalCount ? Math.min(totalCount, current * size) : 0;
 
     const bar = el("div", "admin-pagination");
-    bar.append(el("span", "", "Showing " + start + "–" + end + " of " + total));
+    const summary = el("span", "admin-pagination-summary");
+    summary.innerHTML = "Showing <strong>" + start + "</strong> to <strong>" + end + "</strong> of <strong>" + totalCount + "</strong> entries";
+    bar.append(summary);
     const btns = el("div", "admin-page-btns");
 
-    const prev = el("button", "admin-page-btn", "Previous");
+    const prev = el("button", "admin-page-btn admin-page-nav");
+    prev.innerHTML = '<span aria-hidden="true">&#8249;</span> Previous';
     prev.type = "button";
-    prev.disabled = current <= 1;
+    prev.disabled = totalCount === 0 || current <= 1;
     prev.onclick = () => onPage(current - 1);
     btns.append(prev);
 
     for (let p = 1; p <= totalPages; p++) {
-      const numBtn = el("button", "admin-page-btn" + (p === current ? " is-active" : ""), String(p));
+      const numBtn = el("button", "admin-page-btn" + (p === current && totalCount > 0 ? " is-active" : ""), String(p));
       numBtn.type = "button";
+      if (totalCount === 0) numBtn.disabled = true;
       numBtn.onclick = () => onPage(p);
       btns.append(numBtn);
     }
 
-    const next = el("button", "admin-page-btn", "Next");
+    const next = el("button", "admin-page-btn admin-page-nav");
+    next.innerHTML = 'Next <span aria-hidden="true">&#8250;</span>';
     next.type = "button";
-    next.disabled = current >= totalPages;
+    next.disabled = totalCount === 0 || current >= totalPages;
     next.onclick = () => onPage(current + 1);
     btns.append(next);
 
     bar.append(btns);
     host.append(bar);
+  }
+
+  function paginateAdminTable(tbody, totalRowsCount, page, pageSize, onPage) {
+    if (!tbody) return;
+    const host = window.FNRCPagination?.ensureHost ? window.FNRCPagination.ensureHost(tbody) : (() => {
+      const table = tbody.closest("table");
+      const wrap = table?.closest(".table-wrap") || table;
+      if (!wrap || !wrap.parentElement) return null;
+      const next = wrap.nextElementSibling;
+      if (next && next.classList.contains("fnrc-pagination-host")) return next;
+      const d = document.createElement("div");
+      d.className = "fnrc-pagination-host";
+      wrap.after(d);
+      return d;
+    })();
+    renderPagination(host, totalRowsCount, page, pageSize, onPage);
   }
 
   function hydrateTopbarNotifications() {
@@ -531,7 +557,7 @@
 
     const paginationHost = document.getElementById("admin-users-pagination");
     let page = 1;
-    const pageSize = 8;
+    const pageSize = 10;
 
     function paint() {
       const state = Store.load();
@@ -767,7 +793,7 @@
     Store.syncExternalUsersFromContracts(dbData.contracts);
 
     let page = 1;
-    const pageSize = 8;
+    const pageSize = 10;
 
     function paint() {
       const state = Store.load();
@@ -865,7 +891,7 @@
     let sortKey = "sharedDateTs";
     let sortDir = "desc";
     let page = 1;
-    const pageSize = 6;
+    const pageSize = 10;
 
     const COLUMNS = [
       { key: "contractId", label: "Contract ID" },
@@ -1159,6 +1185,9 @@
       });
     }
 
+    let rolesPage = 1;
+    const rolesPageSize = 10;
+
     function paintRolesTable() {
       if (!rolesBody) return;
       if (!workingRoles.length) {
@@ -1167,9 +1196,13 @@
         td.colSpan = 4;
         td.className = "repository-empty";
         td.textContent = "No roles configured.";
+        paginateAdminTable(rolesBody, 0, 1, rolesPageSize, () => {});
         return;
       }
-      rolesBody.replaceChildren(...workingRoles.map(role => {
+      const totalPages = Math.max(1, Math.ceil(workingRoles.length / rolesPageSize));
+      if (rolesPage > totalPages) rolesPage = totalPages;
+      const pageItems = workingRoles.slice((rolesPage - 1) * rolesPageSize, rolesPage * rolesPageSize);
+      rolesBody.replaceChildren(...pageItems.map(role => {
         const tr = document.createElement("tr");
         const status = role.status === "Inactive" ? "Inactive" : "Active";
         tr.insertCell().textContent = role.name;
@@ -1180,6 +1213,7 @@
         tr.insertCell().append(actions);
         return tr;
       }));
+      paginateAdminTable(rolesBody, workingRoles.length, rolesPage, rolesPageSize, nextPage => { rolesPage = nextPage; paintRolesTable(); });
     }
 
     function currentRole() {
@@ -1254,6 +1288,8 @@
     const search = document.getElementById("admin-emp-search");
     const statusFilter = document.getElementById("admin-emp-status");
     const syncBtn = document.getElementById("admin-sync-emp");
+    let page = 1;
+    const pageSize = 10;
 
     function paint() {
       const state = Store.load();
@@ -1263,6 +1299,10 @@
         (!q || ((emp.id || "") + " " + (emp.name || "") + " " + (emp.email || "") + " " + (emp.createdDate || "")).toLowerCase().includes(q)) &&
         (!sf || (emp.status || "Active") === sf)
       );
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (page > totalPages) page = totalPages;
+      const pageItems = list.slice((page - 1) * pageSize, page * pageSize);
+
       tbody.replaceChildren();
       if (!list.length) {
         const tr = tbody.insertRow();
@@ -1270,9 +1310,10 @@
         td.colSpan = 5;
         td.className = "repository-empty";
         td.textContent = "No matching employee records.";
+        paginateAdminTable(tbody, 0, 1, pageSize, () => {});
         return;
       }
-      for (const emp of list) {
+      for (const emp of pageItems) {
         const tr = tbody.insertRow();
         tr.insertCell().textContent = emp.id || "—";
         tr.insertCell().textContent = emp.name || "—";
@@ -1280,10 +1321,11 @@
         tr.insertCell().textContent = emp.createdDate || "—";
         tr.insertCell().append(badge(emp.status || "Active"));
       }
+      paginateAdminTable(tbody, list.length, page, pageSize, nextPage => { page = nextPage; paint(); });
     }
 
-    if (search) search.oninput = paint;
-    if (statusFilter) statusFilter.onchange = paint;
+    if (search) search.oninput = () => { page = 1; paint(); };
+    if (statusFilter) statusFilter.onchange = () => { page = 1; paint(); };
     if (syncBtn) {
       syncBtn.onclick = () => {
         const res = Store.syncEmployees();
@@ -1295,8 +1337,9 @@
   }
 
   /* 5. Masters (1. Contract Types, 2. Notification Templates, 3. Template Management) */
-  function renderTemplateCards(tbody, search, catFilter, statusFilter) {
+  function renderTemplateCards(tbody, search, catFilter, statusFilter, page = 1) {
     if (!tbody) return;
+    const pageSize = 10;
     const state = Store.load();
     const q = (search?.value || "").trim().toLowerCase();
     const cf = catFilter?.value || "";
@@ -1308,15 +1351,20 @@
         (!cf || Store.canonicalContractType(tType) === Store.canonicalContractType(cf)) &&
         (!sf || (t.status || "Active") === sf);
     });
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    const currentPage = Math.min(Math.max(1, page), totalPages);
+    const pageItems = list.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
     tbody.replaceChildren();
     if (!list.length) {
       const td = tbody.insertRow().insertCell();
       td.colSpan = 6;
       td.className = "repository-empty";
       td.textContent = "No templates match the selected filters.";
+      paginateAdminTable(tbody, 0, 1, pageSize, () => {});
       return;
     }
-    for (const tpl of list) {
+    for (const tpl of pageItems) {
       const tType = tpl.contractType || tpl.category || "—";
       const status = tpl.status || "Active";
       const created = tpl.createdAt || tpl.updatedAt || "16 Dec 2026";
@@ -1344,11 +1392,12 @@
           Store.save(s);
           Store.logAudit("Admin", "Template Management", "Marked template " + target.name + " as " + target.status, target.id);
           showToast(target.name + " set to " + target.status + ".");
-          renderTemplateCards(tbody, search, catFilter, statusFilter);
+          renderTemplateCards(tbody, search, catFilter, statusFilter, currentPage);
         })
       );
       tr.insertCell().append(btns);
     }
+    paginateAdminTable(tbody, list.length, currentPage, pageSize, nextPage => renderTemplateCards(tbody, search, catFilter, statusFilter, nextPage));
   }
 
   function renderMasters() {
@@ -1391,6 +1440,10 @@
       }
       const isTpl = activeKey === "templates";
       if (tableWrap) tableWrap.hidden = isTpl;
+      const mastersPg = tableWrap?.nextElementSibling;
+      if (mastersPg && (mastersPg.classList.contains("fnrc-pagination-host") || /-pagination$/i.test(mastersPg.id || ""))) {
+        mastersPg.hidden = isTpl;
+      }
       if (search && search.parentElement) search.parentElement.hidden = isTpl;
       if (tplPanel) tplPanel.hidden = !isTpl;
 
@@ -1421,15 +1474,22 @@
         (!q || (item.name || "").toLowerCase().includes(q)) &&
         (!sf || (item.status || "Active") === sf)
       );
+      const pageSize = 10;
+      paintAll._page = paintAll._page || 1;
+      const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+      if (paintAll._page > totalPages) paintAll._page = totalPages;
+      const pageItems = items.slice((paintAll._page - 1) * pageSize, paintAll._page * pageSize);
+
       tbody.replaceChildren();
       if (!items.length) {
         const td = tbody.insertRow().insertCell();
         td.colSpan = 3;
         td.className = "repository-empty";
         td.textContent = "No contract types match your search.";
+        paginateAdminTable(tbody, 0, 1, pageSize, () => {});
         return;
       }
-      for (const item of items) {
+      for (const item of pageItems) {
         const tr = tbody.insertRow();
         tr.insertCell().textContent = item.name;
         tr.insertCell().append(badge(item.status || "Active"));
@@ -1448,7 +1508,11 @@
         );
         tr.insertCell().append(actions);
       }
-      renderPagination(paginationHost, filtered.length, page, pageSize, nextPage => { page = nextPage; paint(); });
+      paginateAdminTable(tbody, items.length, paintAll._page, pageSize, nextPage => { paintAll._page = nextPage; paintAll(); });
+      const activePg = tableWrap?.nextElementSibling;
+      if (activePg && activePg.classList.contains("fnrc-pagination-host")) {
+        activePg.hidden = isTpl;
+      }
     }
 
     function openMasterModal(existing) {
@@ -1892,11 +1956,15 @@
   }
 
   /* 7. Workflow Configuration (Listing Screen) */
-  function renderWorkflows() {
+  function renderWorkflows(page = 1) {
     const tbody = document.getElementById("admin-workflows-list");
     if (!tbody) return;
     const state = Store.load();
     const list = state.workflowDefs || [];
+    const pageSize = 10;
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    const current = Math.min(Math.max(1, page), totalPages);
+    const pageItems = list.slice((current - 1) * pageSize, current * pageSize);
     tbody.replaceChildren();
 
     if (!list.length) {
@@ -1904,10 +1972,11 @@
       td.colSpan = 5;
       td.className = "repository-empty";
       td.textContent = "No workflows configured.";
+      paginateAdminTable(tbody, 0, 1, pageSize, () => {});
       return;
     }
 
-    for (const wf of list) {
+    for (const wf of pageItems) {
       const activeStages = (wf.stages || []).filter(s => s.enabled !== false);
       const roles = [...new Set(activeStages.flatMap(s => Array.isArray(s.roles) ? s.roles : (s.role ? [s.role] : [])).filter(Boolean))];
 
@@ -1926,6 +1995,7 @@
       actions.append(editLink);
       tr.insertCell().append(actions);
     }
+    paginateAdminTable(tbody, list.length, current, pageSize, nextPage => renderWorkflows(nextPage));
   }
 
   /* 7b. Interactive Visual Workflow Canvas Editor */
@@ -2190,10 +2260,17 @@
     const addBtn = document.getElementById("admin-add-notif");
     const saveBtn = document.getElementById("admin-save-notif");
     let state = Store.load();
+    let page = 1;
+    const pageSize = 10;
 
     function paint() {
       if (!tbody) return;
-      tbody.replaceChildren(...state.notifications.map(rule => {
+      const list = state.notifications || [];
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (page > totalPages) page = totalPages;
+      const pageItems = list.slice((page - 1) * pageSize, page * pageSize);
+
+      tbody.replaceChildren(...pageItems.map(rule => {
         const tr = document.createElement("tr");
         tr.insertCell().textContent = rule.event;
         tr.insertCell().textContent = rule.recipients;
@@ -2224,6 +2301,7 @@
         tr.insertCell().append(actions);
         return tr;
       }));
+      paginateAdminTable(tbody, list.length, page, pageSize, nextPage => { page = nextPage; paint(); });
     }
 
     if (saveBtn) {
@@ -2585,10 +2663,18 @@
     if (elAuto) elAuto.checked = cfg.autoCreateRequest;
     if (elLast) elLast.textContent = cfg.lastSync;
 
+    let mapPage = 1;
+    let logPage = 1;
+    const pageSize = 10;
+
     function paintMappings() {
       const tbody = document.getElementById("sup-mappings-body");
       if (!tbody) return;
-      tbody.replaceChildren(...cfg.mappings.map(m => {
+      const list = cfg.mappings || [];
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (mapPage > totalPages) mapPage = totalPages;
+      const pageItems = list.slice((mapPage - 1) * pageSize, mapPage * pageSize);
+      tbody.replaceChildren(...pageItems.map(m => {
         const tr = document.createElement("tr");
         tr.insertCell().textContent = m.sourceField;
         tr.insertCell().textContent = m.targetField;
@@ -2596,12 +2682,17 @@
         tr.insertCell().append(badge(m.status));
         return tr;
       }));
+      paginateAdminTable(tbody, list.length, mapPage, pageSize, nextPage => { mapPage = nextPage; paintMappings(); });
     }
 
     function paintLogs() {
       const tbody = document.getElementById("sup-logs-body");
       if (!tbody) return;
-      tbody.replaceChildren(...cfg.logs.map(l => {
+      const list = cfg.logs || [];
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (logPage > totalPages) logPage = totalPages;
+      const pageItems = list.slice((logPage - 1) * pageSize, logPage * pageSize);
+      tbody.replaceChildren(...pageItems.map(l => {
         const tr = document.createElement("tr");
         tr.insertCell().textContent = l.id;
         tr.insertCell().textContent = l.timestamp;
@@ -2611,6 +2702,7 @@
         tr.insertCell().textContent = l.notes;
         return tr;
       }));
+      paginateAdminTable(tbody, list.length, logPage, pageSize, nextPage => { logPage = nextPage; paintLogs(); });
     }
 
     const form = document.getElementById("admin-supplier-form");
@@ -2787,11 +2879,19 @@
       }
 
       if (tbody) {
-        tbody.replaceChildren(...data.rows.map(r => {
-          const tr = document.createElement("tr");
-          [r.label, r.value, r.note].forEach(v => tr.insertCell().textContent = v);
-          return tr;
-        }));
+        const paintReportPage = (reportPage = 1) => {
+          const pageSize = 10;
+          const totalPages = Math.max(1, Math.ceil(data.rows.length / pageSize));
+          const current = Math.min(Math.max(1, reportPage), totalPages);
+          const pageItems = data.rows.slice((current - 1) * pageSize, current * pageSize);
+          tbody.replaceChildren(...pageItems.map(r => {
+            const tr = document.createElement("tr");
+            [r.label, r.value, r.note].forEach(v => tr.insertCell().textContent = v);
+            return tr;
+          }));
+          paginateAdminTable(tbody, data.rows.length, current, pageSize, nextPage => paintReportPage(nextPage));
+        };
+        paintReportPage(1);
       }
     }
 

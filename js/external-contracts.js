@@ -69,18 +69,23 @@
     const empty = body.insertRow();
     empty.className = "external-empty-row";
     const cell = empty.insertCell(); cell.colSpan = 8; cell.textContent = "No matching contracts found.";
-    function applyFilter() {
+    function applyFilter(resetPage = true) {
       const query = search.value.trim().toLowerCase();
       let visible = 0;
       for (const row of body.rows) {
         if (row === empty) continue;
-        row.hidden = !(row.dataset.search.includes(query) && (!filter.value || row.dataset.status === filter.value));
-        if (!row.hidden) visible++;
+        const hidden = !(row.dataset.search.includes(query) && (!filter.value || row.dataset.status === filter.value));
+        row.dataset.filteredOut = hidden ? "1" : "0";
+        row.hidden = hidden;
+        if (!hidden) visible++;
       }
       empty.hidden = visible > 0;
+      if (window.FNRCPagination) {
+        window.FNRCPagination.apply(body, { pageSize: 10, resetPage: Boolean(resetPage) });
+      }
     }
-    search.oninput = filter.onchange = applyFilter;
-    applyFilter();
+    search.oninput = filter.onchange = () => applyFilter(true);
+    applyFilter(true);
     if (target) {
       const assignedTarget = items.some(item => item.share?.token === target || item.signingShare?.token === target);
       document.getElementById("external-list-message").textContent = assignedTarget ? "The contract from your invitation is highlighted below." : "This invitation is unavailable. Your contracts are shown below.";
