@@ -227,7 +227,7 @@
     const error = document.getElementById("preparation-error");
     if (!requestId) { error.textContent = "Choose an accepted request from Contracts."; return; }
     const [requests,contracts] = await Promise.all([readAll(db,"requests"),readAll(db,"contracts")]);
-    const request = requests.find(item => item.id===requestId) || (requestId===sample.id ? sample : null);
+    let request = requests.find(item => item.id===requestId) || (requestId===sample.id ? sample : null);
     if (!request || !accepted(request)) { error.textContent = "This request is not accepted for contract preparation."; return; }
     const contract = contracts.find(item => item.requestId===requestId);
     if (contract) {
