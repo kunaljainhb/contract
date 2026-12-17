@@ -1,0 +1,159 @@
+/* Base resets, typography defaults, focus states, and shared link/text utilities */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-size: var(--font-body);
+  line-height: 1.55;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+button svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-green-dark);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: var(--font-h1);
+  line-height: 1.25;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+/* Shared inline links & helper text */
+.text-link {
+  border: 0;
+  background: transparent;
+  color: #344e3a;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #314b38;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.action-link:hover {
+  color: #a34d1b;
+}
+
+.record-link {
+  color: #243c2b;
+  text-decoration: none;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.record-link:hover {
+  color: #a34d1b;
+  text-decoration: none;
+}
+
+.data-link {
+  color: #294f37;
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1px solid #a7b9aa;
+}
+
+.data-link:hover {
+  color: #a34d1b;
+  border-color: #a34d1b;
+}
+
+.help,
+.form-help {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

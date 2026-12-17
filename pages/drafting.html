@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNRC | Contract Drafting Studio (Legal Officer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../css/04-components.css">
+  <link rel="stylesheet" href="../css/05-workflows.css">
+  <link rel="stylesheet" href="../css/06-rtl.css">
+</head>
+<body>
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../index.html" aria-label="FNRC Home">
+          <img id="brandLogo" src="../assets/images/fnrc-logo.png" alt="FNRC" width="109" height="50">
+        </a>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" href="../index.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <a class="nav-item" href="../pages/requests.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span>Contract Request</span></a>
+        <a class="nav-item active" aria-current="page" href="../pages/contracts.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Contracts</span></a>
+        <a class="nav-item" href="../pages/repository.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item" href="../pages/reports.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports</span></a>
+      </nav>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="breadcrumb">
+            <a href="../index.html" class="text-link">Home</a> / <a href="contracts.html" class="text-link">Contracts</a> / <strong id="crumb">Drafting Studio</strong>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <details class="notif-picker">
+            <summary class="icon-btn notification-btn" aria-label="Notifications" title="Notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </summary>
+            <div class="notif-menu" role="region" aria-label="Notifications">
+              <div class="notif-menu-head"><b>Notifications</b><span class="badge amber">1 pending</span></div>
+              <a class="notif-item unread" href="../index.html">
+                <span class="notif-dot-inline"></span>
+                <div>
+                  <b>Pending review item</b>
+                  <p>Contract items are awaiting your action in the queue.</p>
+                  <small>Today · Open workspace</small>
+                </div>
+              </a>
+            </div>
+          </details>
+
+          <details class="profile-picker">
+            <summary class="profile" title="Switch persona">
+              <span class="avatar">LO</span>
+              <span class="profile-meta">
+                <b id="profileName">Legal Officer</b>
+                <small id="profileDept">Legal Department</small>
+              </span>
+              <span style="color:#88918a;display:inline-flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="profile-menu" role="menu" aria-label="Select persona">
+              <div class="profile-menu-heading">Switch user role</div>
+              <a role="menuitemradio" aria-checked="true" href="../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/dg/dashboard.html"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/admin/dashboard.html?v=32"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/external/contract-review.html"><span class="role-avatar">ES</span><span><b>External Counterparty</b><small>Contract Review</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="content" id="main-content" tabindex="-1">
+        <div class="detail-head">
+          <div>
+            <a class="back-link" href="contract-detail.html">← Back to Contract details</a>
+            <h1>Contract Drafting Studio</h1>
+            <p>CTR-2026-0148 · Mining Services Agreement · Maintain Draft (v1.2)</p>
+          </div>
+          <div class="action-row">
+            <span class="badge blue"><span class="badge-dot"></span>Maintain Draft · Editable</span>
+          </div>
+        </div>
+
+        <!-- ASP.NET MVC Ready Form Shell (bind DraftHtml hidden field to TinyMCE/CKEditor + server-side PDF generator) -->
+        <form class="studio-shell" action="#submit-pdf" method="get">
+          <input type="hidden" name="ContractId" value="CTR-2026-0148">
+          <input type="hidden" name="DraftVersion" value="1.2">
+          <input type="hidden" name="DraftHtml" id="DraftHtml" value="">
+
+          <div class="studio-topbar">
+            <div class="studio-title-group">
+              <h2>SERVICE AGREEMENT · v1.2</h2>
+              <span class="studio-meta">Template: Service Agreement (EN/AR) · 342 words · 2 pages</span>
+            </div>
+            <div class="studio-controls">
+              <div class="mode-switch" role="radiogroup" aria-label="Editor view mode">
+                <label for="mode-edit">
+                  <input type="radio" id="mode-edit" name="studioMode" checked>
+                  Edit Draft
+                </label>
+                <label for="mode-preview">
+                  <input type="radio" id="mode-preview" name="studioMode">
+                  Preview A4
+                </label>
+              </div>
+              <a class="secondary btn-sm" href="contract-detail.html">Save Draft v1.3</a>
+              <a class="primary btn-sm" href="#submit-pdf">Convert to PDF &amp; Submit</a>
+            </div>
+          </div>
+
+          <!-- Full Rich Formatting Ribbon -->
+          <div class="ribbon-toolbar" role="toolbar" aria-label="Document formatting tools">
+            <div class="ribbon-group">
+              <button type="button" class="ribbon-btn" aria-label="Undo" title="Undo"><span aria-hidden="true">↶</span></button>
+              <button type="button" class="ribbon-btn" aria-label="Redo" title="Redo"><span aria-hidden="true">↷</span></button>
+            </div>
+            <div class="ribbon-group">
+              <select class="ribbon-select" aria-label="Block style">
+                <option>Normal Text</option>
+                <option>Heading 1 (Title)</option>
+                <option>Heading 2 (Article)</option>
+                <option>Heading 3 (Sub-clause)</option>
+                <option>Numbered Clause</option>
+              </select>
+              <select class="ribbon-select" aria-label="Font family">
+                <option>Georgia (Legal Serif)</option>
+                <option>Inter (Modern Sans)</option>
+                <option>Traditional Arabic</option>
+              </select>
+              <select class="ribbon-select" aria-label="Font size">
+                <option>11 pt</option>
+                <option selected>12 pt</option>
+                <option>14 pt</option>
+                <option>16 pt</option>
+              </select>
+            </div>
+            <div class="ribbon-group">
+              <button type="button" class="ribbon-btn active" aria-label="Bold" aria-pressed="true" title="Bold"><b aria-hidden="true">B</b></button>
+              <button type="button" class="ribbon-btn" aria-label="Italic" aria-pressed="false" title="Italic"><i aria-hidden="true">I</i></button>
+              <button type="button" class="ribbon-btn" aria-label="Underline" aria-pressed="false" title="Underline"><u aria-hidden="true">U</u></button>
+              <button type="button" class="ribbon-btn" aria-label="Strikethrough" aria-pressed="false" title="Strikethrough"><s aria-hidden="true">S</s></button>
+              <button type="button" class="ribbon-btn" aria-label="Text color" title="Text color"><span class="color-swatch" style="background:#17251b" aria-hidden="true"></span> <span aria-hidden="true">A</span></button>
+              <button type="button" class="ribbon-btn" aria-label="Highlight color" title="Highlight"><span class="color-swatch" style="background:#fef08a" aria-hidden="true"></span></button>
+            </div>
+            <div class="ribbon-group">
+              <button type="button" class="ribbon-btn active" aria-label="Align left" aria-pressed="true" title="Align left"><span aria-hidden="true">≡</span> Left</button>
+              <button type="button" class="ribbon-btn" aria-label="Center align" aria-pressed="false" title="Center"><span aria-hidden="true">☰</span> Center</button>
+              <button type="button" class="ribbon-btn" aria-label="Justify" aria-pressed="false" title="Justify"><span aria-hidden="true">≣</span> Justify</button>
+              <button type="button" class="ribbon-btn" aria-label="Toggle text direction LTR or RTL" aria-pressed="false" title="Text direction LTR/RTL"><span aria-hidden="true">⇄</span> LTR/RTL</button>
+            </div>
+            <div class="ribbon-group">
+              <button type="button" class="ribbon-btn" aria-label="Insert bulleted list" title="Bulleted list"><span aria-hidden="true">•</span> List</button>
+              <button type="button" class="ribbon-btn" aria-label="Insert numbered list" title="Numbered list"><span aria-hidden="true">1.</span> List</button>
+              <button type="button" class="ribbon-btn" aria-label="Insert table" title="Insert table"><span aria-hidden="true">⊞</span> Table</button>
+              <button type="button" class="ribbon-btn" aria-label="Insert signature block" title="Insert signature block"><span aria-hidden="true">✍</span> Sig Block</button>
+              <button type="button" class="ribbon-btn" aria-label="Insert page break" title="Insert page break"><span aria-hidden="true">⤓</span> Page Break</button>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <!-- Center A4 Document Canvas -->
+            <div class="studio-canvas">
+              <!-- Edit Mode Canvas -->
+              <div class="studio-edit-pane" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
+                <div class="a4-page" id="contractEditorCanvas" data-editor-surface="true" role="textbox" aria-multiline="true" aria-label="Contract document editor" tabindex="0">
+                  <div class="a4-letterhead">
+                    <img src="../assets/images/fnrc-logo.png" alt="FNRC" width="96" height="44">
+                    <div class="a4-letterhead-meta">
+                      <strong>Fujairah Natural Resources Corporation</strong>
+                      Ref: <span class="merge-tag">{{Contract.Reference}}</span> · Draft v1.2
+                    </div>
+                  </div>
+                  <h2>MINING SERVICES AGREEMENT</h2>
+                  <p>This Mining Services Agreement (the <b>"Agreement"</b>) is entered into as of <span class="merge-tag">{{Contract.StartDate}}</span> by and between <b>Fujairah Natural Resources Corporation ("FNRC")</b> and <span class="merge-tag">{{Party.LegalName}}</span> (the <b>"Counterparty"</b>).</p>
+                  <h3>1. Scope of Services</h3>
+                  <p>The Counterparty shall perform the mining extraction, site haulage, and geological support services detailed in Schedule A in accordance with FNRC operational and HSE standards.</p>
+                  <h3>2. Contract Value &amp; Payment Terms</h3>
+                  <p>In consideration of the Services, FNRC shall pay the total contract value of <span class="merge-tag">{{Contract.Value}}</span> subject to <span class="merge-tag">{{Contract.PaymentTerms}}</span> following certified milestone completion.</p>
+                  <h3>3. Term &amp; Renewal</h3>
+                  <p>This Agreement shall commence on <span class="merge-tag">{{Contract.StartDate}}</span> and remain in force until <span class="merge-tag">{{Contract.EndDate}}</span> unless terminated earlier in accordance with Article 7.</p>
+                  <h3>4. Governing Law &amp; Jurisdiction</h3>
+                  <p>This Agreement shall be governed by and construed in accordance with the federal laws of the United Arab Emirates and the applicable laws of the Emirate of Fujairah.</p>
+                  <div class="a4-sig-grid">
+                    <div class="a4-sig-box">
+                      <small>Authorised FNRC Signatory (First)</small>
+                      <strong>Director General · FNRC</strong>
+                      <span>UAE PASS Digital Signature · Placeholder</span>
+                    </div>
+                    <div class="a4-sig-box">
+                      <small>Counterparty Signatory (Second)</small>
+                      <strong>Authorised Representative · Al Noor Mining LLC</strong>
+                      <span>UAE PASS Digital Signature · Placeholder</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="canvas-status-bar">
+                  <span>ASP.NET MVC hook: <code>#contractEditorCanvas</code> → <code>DraftHtml</code> · Page 1 of 1 (A4 Portrait)</span>
+                  <span>Auto-saved 1 min ago</span>
+                </div>
+              </div>
+
+              <!-- Preview Mode Pane (Pure CSS :checked toggle) -->
+              <div class="studio-preview-pane">
+                <div class="pdf-preview-bar">
+                  <div>
+                    <strong>A4 PDF Print Preview</strong>
+                    <small> · Locked appearance preview before PDF conversion &amp; HOL submission</small>
+                  </div>
+                  <div class="action-row">
+                    <label for="mode-edit" class="secondary btn-sm" style="margin:0">Back to Edit</label>
+                    <a class="primary btn-sm" href="#submit-pdf">Convert to PDF &amp; Submit</a>
+                  </div>
+                </div>
+                <div class="a4-page">
+                  <div class="a4-letterhead">
+                    <img src="../assets/images/fnrc-logo.png" alt="FNRC" width="96" height="44">
+                    <div class="a4-letterhead-meta">
+                      <strong>Fujairah Natural Resources Corporation</strong>
+                      Ref: CTR-2026-0148 · PDF Preview
+                    </div>
+                  </div>
+                  <h2>MINING SERVICES AGREEMENT</h2>
+                  <p>This Mining Services Agreement (the <b>"Agreement"</b>) is entered into as of <b>01 Dec 2026</b> by and between <b>Fujairah Natural Resources Corporation ("FNRC")</b> and <b>Al Noor Mining LLC</b> (the <b>"Counterparty"</b>).</p>
+                  <h3>1. Scope of Services</h3>
+                  <p>The Counterparty shall perform the mining extraction, site haulage, and geological support services detailed in Schedule A in accordance with FNRC operational and HSE standards.</p>
+                  <h3>2. Contract Value &amp; Payment Terms</h3>
+                  <p>In consideration of the Services, FNRC shall pay the total contract value of <b>AED 1,450,000</b> subject to <b>Net 30 Days</b> following certified milestone completion.</p>
+                  <h3>3. Term &amp; Renewal</h3>
+                  <p>This Agreement shall commence on <b>01 Dec 2026</b> and remain in force until <b>30 Jun 2027</b> unless terminated earlier in accordance with Article 7.</p>
+                  <h3>4. Governing Law &amp; Jurisdiction</h3>
+                  <p>This Agreement shall be governed by and construed in accordance with the federal laws of the United Arab Emirates and the applicable laws of the Emirate of Fujairah.</p>
+                  <div class="a4-sig-grid">
+                    <div class="a4-sig-box">
+                      <small>Authorised FNRC Signatory</small>
+                      <strong>Director General · FNRC</strong>
+                      <span>Pending UAE PASS Digital Signature</span>
+                    </div>
+                    <div class="a4-sig-box">
+                      <small>Counterparty Signatory</small>
+                      <strong>Al Noor Mining LLC</strong>
+                      <span>Pending UAE PASS Digital Signature</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Inspector Rail -->
+            <aside class="studio-inspector" aria-label="Document inspector">
+              <div class="inspector-tabs">
+                <label for="insp-vars"><input type="radio" id="insp-vars" name="inspTab" checked>Variables</label>
+                <label for="insp-clauses"><input type="radio" id="insp-clauses" name="inspTab">Clauses</label>
+                <label for="insp-history"><input type="radio" id="insp-history" name="inspTab">Versions</label>
+              </div>
+
+              <div class="inspector-pane pane-vars">
+                <p class="help" style="margin:0 0 10px">Mapped fields from <b>REQ-2026-0021</b>. All mandatory placeholders populated.</p>
+                <div class="inspector-list">
+                  <div class="inspector-item"><b>Contract Reference</b><small>Value: CTR-2026-0148</small><code>{{Contract.Reference}}</code></div>
+                  <div class="inspector-item"><b>Counterparty Legal Name</b><small>Value: Al Noor Mining LLC</small><code>{{Party.LegalName}}</code></div>
+                  <div class="inspector-item"><b>Contract Value</b><small>Value: AED 1,450,000</small><code>{{Contract.Value}}</code></div>
+                  <div class="inspector-item"><b>Start &amp; End Dates</b><small>01 Dec 2026 → 30 Jun 2027</small><code>{{Contract.StartDate}}</code></div>
+                  <div class="inspector-item"><b>Payment Terms</b><small>Value: Net 30 Days</small><code>{{Contract.PaymentTerms}}</code></div>
+                </div>
+              </div>
+
+              <div class="inspector-pane pane-clauses">
+                <p class="help" style="margin:0 0 10px">Approved FNRC standard clauses ready for insertion.</p>
+                <div class="inspector-list">
+                  <div class="inspector-item"><b>Confidentiality &amp; Non-Disclosure</b><small>Standard bilateral protection clause (EN/AR)</small></div>
+                  <div class="inspector-item"><b>Governing Law (UAE / Fujairah)</b><small>Mandatory jurisdiction clause for FNRC agreements</small></div>
+                  <div class="inspector-item"><b>Force Majeure</b><small>Standard commercial relief &amp; notice period</small></div>
+                  <div class="inspector-item"><b>Termination for Convenience</b><small>30-day written notice termination option</small></div>
+                </div>
+              </div>
+
+              <div class="inspector-pane pane-history">
+                <p class="help" style="margin:0 0 10px">Draft revision stack &amp; return feedback from review gates.</p>
+                <div class="lifecycle">
+                  <div class="life-step current"><b>Draft v1.2 (Current)</b><small>Legal Officer · Merged request variables</small></div>
+                  <div class="life-step done"><b>Draft v1.1</b><small>Legal Officer · Added HSE schedule reference</small></div>
+                  <div class="life-step done"><b>Draft v1.0</b><small>Generated from Service Agreement template</small></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </form>
+
+        <!-- Convert to PDF & Submit Confirmation Modal (#submit-pdf:target) -->
+        <div class="pdf-submit-modal" id="submit-pdf" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+          <div class="pdf-submit-dialog">
+            <div class="pdf-submit-head">
+              <h3 id="pdfModalTitle">Convert to PDF &amp; Submit for Legal Vetting</h3>
+              <a class="secondary btn-sm" href="#" aria-label="Close PDF submission dialog"><span aria-hidden="true">✕</span> Close</a>
+            </div>
+            <form class="pdf-submit-body" action="contracts.html" method="get">
+              <div class="pdf-file-card">
+                <span class="pdf-file-badge">PDF</span>
+                <div>
+                  <b style="display:block;font-size:13px">CTR-2026-0148_Mining_Services_v1.2.pdf</b>
+                  <small style="color:var(--muted)">A4 Portrait · Ready to lock &amp; route to Head of Legal Office</small>
+                </div>
+              </div>
+              <div class="callout">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span>Once submitted, this draft converts into an immutable PDF for Head of Legal vetting, Counterparty review, and sequential UAE PASS signing. Revisions require returning the contract to <b>Maintain Draft</b>.</span>
+              </div>
+              <label class="form-label" for="hol-sub-note">Submission note for Head of Legal</label>
+              <textarea id="hol-sub-note" class="field-control" rows="3" placeholder="Summarise key commercial or legal points for Head of Legal review..."></textarea>
+              <div class="form-actions">
+                <a class="secondary" href="#">Back to Studio</a>
+                <button type="submit" class="primary">Convert to PDF &amp; Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var tpl = params.get("template");
+      var reqId = params.get("requestId") || "REQ-2026-0021";
+      if (!tpl) return;
+
+      var templates = {
+        "service-agreement": {
+          label: "Service Agreement (EN/AR)",
+          heading: "MINING SERVICES AGREEMENT",
+          subtitle: "CTR-2026-0148 · Mining Services Agreement · Prepared from " + reqId + " (Service Agreement)"
+        },
+        "supply-agreement": {
+          label: "Supply Agreement (EN/AR)",
+          heading: "EQUIPMENT & MATERIAL SUPPLY AGREEMENT",
+          subtitle: "CTR-2026-0148 · Supply Agreement · Prepared from " + reqId
+        },
+        "consultancy-agreement": {
+          label: "Consultancy Agreement (EN/AR)",
+          heading: "TECHNICAL CONSULTANCY AGREEMENT",
+          subtitle: "CTR-2026-0148 · Consultancy Agreement · Prepared from " + reqId
+        },
+        "lease-agreement": {
+          label: "Lease Agreement (EN/AR)",
+          heading: "SITE & FACILITY LEASE AGREEMENT",
+          subtitle: "CTR-2026-0148 · Lease Agreement · Prepared from " + reqId
+        },
+        "employment-agreement": {
+          label: "Employment Agreement (HR Standard)",
+          heading: "EMPLOYMENT AGREEMENT",
+          subtitle: "CTR-2026-0148 · Employment Agreement · Prepared from " + reqId
+        },
+        "blank": {
+          label: "Blank Contract (Custom Draft)",
+          heading: "UNTITLED CONTRACT AGREEMENT",
+          subtitle: "CTR-2026-0148 · Blank Contract Draft · Originating Request: " + reqId
+        }
+      };
+
+      var cfg = templates[tpl];
+      if (!cfg) return;
+
+      var subtitleEl = document.querySelector(".detail-head p");
+      var topTitleEl = document.querySelector(".studio-title-group h2");
+      var metaEl = document.querySelector(".studio-meta");
+      var editorEl = document.getElementById("contractEditorCanvas");
+      var previewPage = document.querySelector(".studio-preview-pane .a4-page");
+
+      if (subtitleEl) subtitleEl.textContent = cfg.subtitle;
+      if (topTitleEl) topTitleEl.textContent = cfg.heading + " · v1.0";
+      if (metaEl) metaEl.textContent = "Template: " + cfg.label + " · Originating Request: " + reqId;
+
+      if (tpl === "blank" && editorEl) {
+        editorEl.innerHTML =
+          '<div class="a4-letterhead">' +
+            '<img src="../assets/images/fnrc-logo.png" alt="FNRC" width="96" height="44">' +
+            '<div class="a4-letterhead-meta"><strong>Fujairah Natural Resources Corporation</strong>Ref: CTR-2026-0148 · Blank Draft v1.0</div>' +
+          '</div>' +
+          '<h2>UNTITLED CONTRACT AGREEMENT</h2>' +
+          '<p>This Agreement is entered into between <b>Fujairah Natural Resources Corporation ("FNRC")</b> and <span class="merge-tag">{{Party.LegalName}}</span> (<b>Al Noor Mining LLC</b>) pursuant to request <b>' + reqId + '</b>.</p>' +
+          '<h3>1. Commercial Scope &amp; Deliverables</h3>' +
+          '<p>Begin drafting custom terms here, or insert standard clauses from the right-hand Clauses inspector.</p>';
+        if (previewPage) {
+          previewPage.innerHTML =
+            '<div class="a4-letterhead">' +
+              '<img src="../assets/images/fnrc-logo.png" alt="FNRC" width="96" height="44">' +
+              '<div class="a4-letterhead-meta"><strong>Fujairah Natural Resources Corporation</strong>Ref: CTR-2026-0148 · PDF Preview</div>' +
+            '</div>' +
+            '<h2>UNTITLED CONTRACT AGREEMENT</h2>' +
+            '<p>This Agreement is entered into between <b>Fujairah Natural Resources Corporation ("FNRC")</b> and <b>Al Noor Mining LLC</b> pursuant to request <b>' + reqId + '</b>.</p>' +
+            '<h3>1. Commercial Scope &amp; Deliverables</h3>' +
+            '<p>Custom clauses authored from blank contract draft.</p>';
+        }
+      } else if (editorEl) {
+        var h2 = editorEl.querySelector("h2");
+        if (h2) h2.textContent = cfg.heading;
+        if (previewPage) {
+          var ph2 = previewPage.querySelector("h2");
+          if (ph2) ph2.textContent = cfg.heading;
+        }
+      }
+    })();
+  </script>
+  <script src="../js/sidebar-collapse.js?v=2" defer></script>
+</body>
+</html>

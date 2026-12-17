@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNRC | Contract Lifecycle (Legal Officer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../css/04-components.css">
+  <link rel="stylesheet" href="../css/05-workflows.css">
+  <link rel="stylesheet" href="../css/06-rtl.css">
+</head>
+<body>
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../index.html" aria-label="FNRC Home">
+          <img id="brandLogo" src="../assets/images/fnrc-logo.png" alt="FNRC" width="109" height="50">
+        </a>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" href="../index.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <a class="nav-item" href="../pages/requests.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span>Contract Request</span></a>
+        <a class="nav-item active" aria-current="page" href="../pages/contracts.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Contracts</span></a>
+        <a class="nav-item" href="../pages/repository.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item" href="../pages/reports.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports</span></a>
+      </nav>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="breadcrumb">
+            <a href="../index.html" class="text-link">Home</a> / <strong id="crumb">Contracts / Lifecycle</strong>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <details class="notif-picker">
+            <summary class="icon-btn notification-btn" aria-label="Notifications" title="Notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </summary>
+            <div class="notif-menu" role="region" aria-label="Notifications">
+              <div class="notif-menu-head"><b>Notifications</b><span class="badge amber">1 pending</span></div>
+              <a class="notif-item unread" href="../index.html">
+                <span class="notif-dot-inline"></span>
+                <div>
+                  <b>Pending review item</b>
+                  <p>Contract items are awaiting your action in the queue.</p>
+                  <small>Today · Open workspace</small>
+                </div>
+              </a>
+            </div>
+          </details>
+
+          <details class="profile-picker">
+            <summary class="profile" title="Switch persona">
+              <span class="avatar">LO</span>
+              <span class="profile-meta">
+                <b id="profileName">Legal Officer</b>
+                <small id="profileDept">Legal Department</small>
+              </span>
+              <span style="color:#88918a;display:inline-flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="profile-menu" role="menu" aria-label="Select persona">
+              <div class="profile-menu-heading">Switch user role</div>
+              <a role="menuitemradio" aria-checked="true" href="../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/dg/dashboard.html"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/admin/dashboard.html?v=32"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/external/contract-review.html"><span class="role-avatar">ES</span><span><b>External Counterparty</b><small>Contract Review</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="content" id="main-content" tabindex="-1">
+        <div id="lifecycleBanner" class="alert-banner success" role="status" hidden>
+          <div class="alert-banner-copy">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <div>
+              <b id="lcBannerTitle">Lifecycle transaction created</b>
+              <span id="lcBannerCopy">Your request has been logged and linked to the executed contract record.</span>
+            </div>
+          </div>
+          <button type="button" class="secondary btn-sm" id="lcBannerDismiss">Dismiss</button>
+        </div>
+
+        <div class="page-head">
+          <div>
+            <h1>Contract Lifecycle Management</h1>
+            <div class="subtitle">Track executed contract progression and initiate controlled renewals, extensions, amendments, or terminations.</div>
+          </div>
+          <div class="page-toolbar">
+            <a class="secondary" href="repository.html">Open Contract Repository</a>
+            <a class="secondary" href="contracts.html">Back to Contracts</a>
+          </div>
+        </div>
+
+        <section class="section-card">
+          <div class="section-title">
+            <div>
+              <h2 id="lcOverviewTitle">CTR-2026-0142 · Employment Agreement</h2>
+              <p>Post-execution lifecycle progression while preserving the immutable E-Sealed baseline contract.</p>
+            </div>
+            <div style="min-width:260px">
+              <label class="sr-only" for="lc-contract">Select executed contract</label>
+              <select id="lc-contract" class="field-control">
+                <option value="CTR-2026-0142">CTR-2026-0142 · Employment Agreement</option>
+                <option value="CTR-2026-0135">CTR-2026-0135 · Consultancy Services Agreement</option>
+                <option value="CTR-2026-0129">CTR-2026-0129 · Construction Contract – Quarry Access Road</option>
+                <option value="CTR-2025-0094">CTR-2025-0094 · Environmental Impact Advisory</option>
+              </select>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="lifecycle-meta-strip">
+              <div class="kv-item"><span>Contracting Party</span><strong id="lcMetaParty">Employee A</strong></div>
+              <div class="kv-item"><span>Department</span><strong id="lcMetaDept">Human Resources</strong></div>
+              <div class="kv-item"><span>Current Term</span><strong id="lcMetaTerm">01 Jan 2026 – 31 Dec 2027</strong></div>
+              <div class="kv-item"><span>Archive Status</span><strong id="lcMetaStatus"><span class="badge green"><span class="badge-dot"></span>Active · E-Sealed</span></strong></div>
+            </div>
+
+            <div class="lifecycle-rail-wrap">
+              <div class="lifecycle-rail compact" style="--lc-cols:6" role="list" aria-label="Executed contract lifecycle stages">
+                <div class="lifecycle-node done" role="listitem">
+                  <div class="lifecycle-node-head"><span class="lifecycle-dot" aria-hidden="true">✓</span></div>
+                  <div class="lifecycle-card" style="cursor:default">
+                    <span class="lifecycle-actor">Legal Counsel</span>
+                    <b>1. Draft &amp; Prepare</b>
+                    <small>Template &amp; PDF conversion</small>
+                  </div>
+                </div>
+                <div class="lifecycle-node done" role="listitem">
+                  <div class="lifecycle-node-head"><span class="lifecycle-dot" aria-hidden="true">✓</span></div>
+                  <div class="lifecycle-card" style="cursor:default">
+                    <span class="lifecycle-actor">Head of Legal</span>
+                    <b>2. HOL Vetting</b>
+                    <small>Internal legal approval</small>
+                  </div>
+                </div>
+                <div class="lifecycle-node done" role="listitem">
+                  <div class="lifecycle-node-head"><span class="lifecycle-dot" aria-hidden="true">✓</span></div>
+                  <div class="lifecycle-card" style="cursor:default">
+                    <span class="lifecycle-actor">Counterparty</span>
+                    <b>3. External Review</b>
+                    <small>Commercial terms agreed</small>
+                  </div>
+                </div>
+                <div class="lifecycle-node done" role="listitem">
+                  <div class="lifecycle-node-head"><span class="lifecycle-dot" aria-hidden="true">✓</span></div>
+                  <div class="lifecycle-card" style="cursor:default">
+                    <span class="lifecycle-actor">GM / DG + Party</span>
+                    <b>4. Dual Signatures</b>
+                    <small>UAE PASS executed</small>
+                  </div>
+                </div>
+                <div class="lifecycle-node done" role="listitem">
+                  <div class="lifecycle-node-head"><span class="lifecycle-dot" aria-hidden="true">✓</span></div>
+                  <div class="lifecycle-card" style="cursor:default">
+                    <span class="lifecycle-actor">IT System</span>
+                    <b>5. E-Seal &amp; Archive</b>
+                    <small>Local + Cloud verified</small>
+                  </div>
+                </div>
+                <div class="lifecycle-node current" role="listitem">
+                  <div class="lifecycle-node-head"><span class="lifecycle-dot" aria-hidden="true">6</span></div>
+                  <div class="lifecycle-card" style="cursor:default">
+                    <span class="lifecycle-actor">Post-Execution</span>
+                    <b>6. Lifecycle Action</b>
+                    <small id="lcCurrentStageNote">Active · Ready for transaction</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="section-card">
+            <div class="section-title">
+              <div>
+                <h2>Initiate lifecycle transaction</h2>
+                <p>Select a controlled post-execution transaction type and specify effective terms.</p>
+              </div>
+            </div>
+            <form class="section-body" id="lifecycleForm">
+              <div class="form-field full" style="margin-bottom:16px">
+                <span class="form-label">Transaction type</span>
+                <div class="lifecycle-action-grid">
+                  <label class="contract-type-card">
+                    <input type="radio" name="lcActionType" value="Renewal" checked>
+                    <div class="contract-type-head">
+                      <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
+                      <span class="contract-type-badge">Term</span>
+                    </div>
+                    <b>Renewal</b>
+                    <small>New contract term upon expiry</small>
+                  </label>
+                  <label class="contract-type-card">
+                    <input type="radio" name="lcActionType" value="Extension">
+                    <div class="contract-type-head">
+                      <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m10 16 2 2 4-4"/></svg></span>
+                      <span class="contract-type-badge">Date</span>
+                    </div>
+                    <b>Extension</b>
+                    <small>Extend end date on same terms</small>
+                  </label>
+                  <label class="contract-type-card">
+                    <input type="radio" name="lcActionType" value="Amendment">
+                    <div class="contract-type-head">
+                      <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                      <span class="contract-type-badge">Clauses</span>
+                    </div>
+                    <b>Amendment</b>
+                    <small>Modify clauses or commercial fee</small>
+                  </label>
+                  <label class="contract-type-card">
+                    <input type="radio" name="lcActionType" value="Termination">
+                    <div class="contract-type-head">
+                      <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
+                      <span class="contract-type-badge">Close</span>
+                    </div>
+                    <b>Termination</b>
+                    <small>Formal notice &amp; early closure</small>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="lc-effective">Effective date</label>
+                  <input id="lc-effective" class="field-control" type="date" value="2026-12-01" required>
+                </div>
+                <div class="form-field" id="lcExpiryField">
+                  <label class="form-label" for="lc-expiry">Revised expiry date</label>
+                  <input id="lc-expiry" class="field-control" type="date" value="2028-12-31">
+                </div>
+                <div class="form-field full">
+                  <label class="form-label" for="lc-reason">Reason / scope of change</label>
+                  <textarea id="lc-reason" class="field-control" placeholder="Describe the clauses, commercial terms, notice reference, or date changes..." required></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <span class="help">Creates a linked lifecycle draft requiring HOL &amp; DG approval.</span>
+                <button type="submit" class="primary">Create lifecycle transaction</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="section-card">
+            <div class="section-title">
+              <div>
+                <h2>Executed &amp; lifecycle history</h2>
+                <p>Immutable audit trail for the selected agreement.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="lifecycle" id="lcHistoryList"></div>
+              <div class="side-divider"></div>
+              <h3 class="side-heading">Baseline Preservation Policy</h3>
+              <p class="help" style="margin:0">Executed and UAE PASS E-Sealed originals cannot be overwritten. Renewals, extensions, amendments, and terminations generate linked child transactions that follow full HOL &amp; DG approval.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var contracts = {
+        "CTR-2026-0142": {
+          title: "CTR-2026-0142 · Employment Agreement",
+          party: "Employee A",
+          dept: "Human Resources",
+          term: "01 Jan 2026 – 31 Dec 2027",
+          badgeClass: "green",
+          statusText: "Active · E-Sealed",
+          stageNote: "Active · Ready for transaction",
+          history: [
+            { cls: "done", title: "Archived & UAE PASS E-Sealed", meta: "IT System · 12 Nov 2026 · Local + Cloud Sync" },
+            { cls: "done", title: "Counterparty & DG Signatures Completed", meta: "UAE PASS · 11–12 Nov 2026" },
+            { cls: "done", title: "HOL Vetting & Executive Approval", meta: "Head of Legal & GM / DG · 08 Nov 2026" }
+          ]
+        },
+        "CTR-2026-0135": {
+          title: "CTR-2026-0135 · Consultancy Services Agreement",
+          party: "Blue Dune Consulting",
+          dept: "Strategy",
+          term: "15 Aug 2026 – 15 Aug 2027",
+          badgeClass: "blue",
+          statusText: "Executed · E-Sealed",
+          stageNote: "Executed · Amendment eligible",
+          history: [
+            { cls: "done", title: "Archived & UAE PASS E-Sealed", meta: "IT System · 14 Oct 2026 · Local + Cloud Sync" },
+            { cls: "done", title: "Executed via UAE PASS", meta: "GM / DG & Blue Dune Consulting · 10 Aug 2026" }
+          ]
+        },
+        "CTR-2026-0129": {
+          title: "CTR-2026-0129 · Construction Contract – Quarry Access Road",
+          party: "Emirates Civil Works",
+          dept: "Projects",
+          term: "15 Oct 2026 – 10 Oct 2028",
+          badgeClass: "green",
+          statusText: "Active · E-Sealed",
+          stageNote: "Active · Extension #1 logged",
+          history: [
+            { cls: "done", title: "Schedule B Scope Addendum Filed", meta: "Legal Officer · 20 Nov 2026 · Linked Addendum" },
+            { cls: "done", title: "Archived & UAE PASS E-Sealed", meta: "IT System · 08 Oct 2026 · Local + Cloud Sync" }
+          ]
+        },
+        "CTR-2025-0094": {
+          title: "CTR-2025-0094 · Environmental Impact Advisory",
+          party: "Al Sahel Environmental Group",
+          dept: "HSE & Compliance",
+          term: "01 Oct 2025 – 30 Sep 2026",
+          badgeClass: "amber",
+          statusText: "Expired · Renewal Due",
+          stageNote: "Expired · Renewal recommended",
+          history: [
+            { cls: "current", title: "Contract Term Expired", meta: "System Notice · 30 Sep 2026 · Eligible for Renewal" },
+            { cls: "done", title: "Archived & UAE PASS E-Sealed", meta: "IT System · 25 Sep 2025 · Local + Cloud Sync" }
+          ]
+        }
+      };
+
+      var selectEl = document.getElementById("lc-contract");
+      var titleEl = document.getElementById("lcOverviewTitle");
+      var partyEl = document.getElementById("lcMetaParty");
+      var deptEl = document.getElementById("lcMetaDept");
+      var termEl = document.getElementById("lcMetaTerm");
+      var statusEl = document.getElementById("lcMetaStatus");
+      var stageNoteEl = document.getElementById("lcCurrentStageNote");
+      var historyEl = document.getElementById("lcHistoryList");
+      var expiryField = document.getElementById("lcExpiryField");
+      var expiryInput = document.getElementById("lc-expiry");
+      var banner = document.getElementById("lifecycleBanner");
+
+      function renderContract() {
+        var c = contracts[selectEl.value];
+        if (!c) return;
+        titleEl.textContent = c.title;
+        partyEl.textContent = c.party;
+        deptEl.textContent = c.dept;
+        termEl.textContent = c.term;
+        statusEl.innerHTML = '<span class="badge ' + c.badgeClass + '"><span class="badge-dot"></span>' + c.statusText + "</span>";
+        stageNoteEl.textContent = c.stageNote;
+        historyEl.innerHTML = c.history.map(function (h) {
+          return '<div class="life-step ' + h.cls + '"><b>' + h.title + "</b><small>" + h.meta + "</small></div>";
+        }).join("");
+      }
+
+      selectEl.addEventListener("change", renderContract);
+      renderContract();
+
+      document.querySelectorAll('input[name="lcActionType"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          var isTerm = radio.value === "Termination";
+          expiryInput.disabled = isTerm;
+          expiryField.style.opacity = isTerm ? "0.5" : "1";
+        });
+      });
+
+      document.getElementById("lifecycleForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var id = selectEl.value;
+        var action = document.querySelector('input[name="lcActionType"]:checked').value;
+        var eff = document.getElementById("lc-effective").value || "Today";
+        var reason = document.getElementById("lc-reason").value.trim();
+        var txId = "LCT-2026-00" + Math.floor(40 + Math.random() * 50);
+
+        contracts[id].history.unshift({
+          cls: "current",
+          title: action + " Transaction Created (" + txId + ")",
+          meta: "Effective " + eff + " · Pending HOL & DG Approval"
+        });
+        renderContract();
+
+        document.getElementById("lcBannerTitle").textContent = action + " transaction " + txId + " created for " + id;
+        document.getElementById("lcBannerCopy").textContent = reason + " · Routed for Head of Legal vetting and GM / DG approval.";
+        banner.hidden = false;
+        document.getElementById("lc-reason").value = "";
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("lcBannerDismiss").addEventListener("click", function () {
+        banner.hidden = true;
+      });
+    })();
+  </script>
+  <script src="../js/sidebar-collapse.js?v=2" defer></script>
+</body>
+</html>

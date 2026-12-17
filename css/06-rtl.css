@@ -1,0 +1,31 @@
+/* Right-to-Left (RTL) overrides (complements CSS logical properties in layout/components/workflows) */
+[dir="rtl"] body {
+  text-align: right;
+}
+
+[dir="rtl"] .nav-item.active {
+  box-shadow: inset -3px 0 0 var(--brand-orange), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[dir="rtl"] .data-table th,
+[dir="rtl"] .data-table td {
+  text-align: right;
+}
+
+[dir="rtl"] .data-table:has(td:last-child .table-actions) th:last-child,
+[dir="rtl"] .data-table:has(td:last-child .table-actions) td:last-child:not([colspan]) {
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  [dir="rtl"] .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  [dir="rtl"] .main {
+    margin-inline-start: 0;
+  }
+}

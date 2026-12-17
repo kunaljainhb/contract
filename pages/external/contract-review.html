@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNRC | Contract Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/01-tokens.css">
+  <link rel="stylesheet" href="../../css/02-base.css">
+  <link rel="stylesheet" href="../../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../../css/04-components.css">
+  <link rel="stylesheet" href="../../css/05-workflows.css?v=95">
+</head>
+  <body class="counterparty-page">
+  <details class="profile-picker login-role-switch">
+    <summary class="profile" aria-label="Switch user role"><span class="avatar">ES</span><span class="profile-meta"><b>External Signatory</b><small>External Counterparty</small></span><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="profile-menu" role="menu" aria-label="Select user role">
+      <div class="profile-menu-heading">Switch user role</div>
+      <a role="menuitemradio" aria-checked="false" href="../../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span></a>
+      <a role="menuitemradio" aria-checked="false" href="../head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span></a>
+      <a role="menuitemradio" aria-checked="false" href="../dg/dashboard.html?v=2"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span></a>
+      <a role="menuitemradio" aria-checked="false" href="../hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span></a>
+      <a role="menuitemradio" aria-checked="false" href="../admin/dashboard.html"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span></a>
+      <a role="menuitemradio" aria-checked="true" href="contract-review.html"><span class="role-avatar">ES</span><span><b>External Signatory</b><small>External Counterparty</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+    </div>
+  </details>
+  <main class="counterparty-main" id="external-login-main">
+    <section id="counterparty-access" class="counterparty-login"><div class="counterparty-login-card"><img src="../../assets/images/fnrc-logo.png" alt="Fujairah Natural Resources Corporation" class="counterparty-login-logo"><div class="counterparty-login-rule" aria-hidden="true"><span></span></div><h1>Contract Platform</h1><button id="counterparty-login" type="button" class="counterparty-login-button uae-pass-button"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke-linecap="round"><path d="M8 12c5-8 17-9 23-1M5 18c2-13 22-19 29-6M5 24c0-8 3-14 10-17M9 29c-3-7-2-16 4-21M15 31c-5-7-4-18 3-21 5-2 11 1 12 6M21 29c-5-4-7-10-5-15 2-5 9-6 12-1M23 22c-2-2-3-5-2-7M28 29c-4-1-7-4-8-7" stroke="#202522" stroke-width="2.1"/><path d="M12 27c-3-7-1-14 5-17" stroke="#18a778" stroke-width="2.1"/><path d="M20 31c1 2 3 3 5 4" stroke="#e13b3b" stroke-width="2.1"/></svg><span>Sign in with UAE PASS</span></button><p id="counterparty-error" class="request-note" role="alert"></p></div></section>
+  </main>
+  <div class="app" id="external-detail-shell" hidden>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><a href="my-contracts.html" aria-label="FNRC Contracts"><img src="../../assets/images/fnrc-logo.png" alt="Fujairah Natural Resources Corporation" width="109" height="50"></a></div>
+      <nav class="nav-scroll" aria-label="Primary navigation"><a class="nav-item active" aria-current="page" href="my-contracts.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Contracts</span></a></nav>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="top-left"><div class="breadcrumb"><a href="my-contracts.html">Contracts</a><span>/</span><strong>Contract Details</strong></div></div><div class="top-right"><details class="profile-picker"><summary class="profile" title="Account"><span class="avatar">EC</span><span class="profile-meta"><b>External Counterparty</b><small>Contract Portal</small></span><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="profile-menu" role="menu" aria-label="Account actions"><div class="profile-menu-heading">Account</div><button type="button" class="external-profile-logout" id="external-detail-logout">Log out</button></div></details></div></header>
+      <div class="content" id="main-content">
+    <section id="counterparty-contract" hidden>
+      <div class="page-head"><div><h1>Contract Review</h1></div></div>
+      <div class="share-summary counterparty-summary"><div><small>Contract ID</small><b id="counterparty-number"></b></div><div><small>Contract Name</small><b id="counterparty-name"></b></div><div><small>Contract Type</small><b id="counterparty-type"></b></div></div>
+      <section class="section-card counterparty-document-card"><div class="section-title"><h2>Contract Document</h2></div><div class="draft-document-surface"><div id="counterparty-document" class="a4-page contract-draft-page" aria-label="Contract document"></div></div></section>
+      <section class="section-card counterparty-remarks-card" id="counterparty-remarks-card"><div class="section-body"><label class="form-label" for="counterparty-remarks">Remarks *</label><textarea class="field-control" id="counterparty-remarks" rows="4" placeholder="Enter your remarks before taking an action" required></textarea></div></section><p id="counterparty-message" class="request-note" role="status"></p>
+      <div class="form-actions draft-actions counterparty-footer" id="counterparty-decision"><div class="counterparty-download-actions"><button type="button" class="secondary" id="counterparty-download-word">Download Word</button><button type="button" class="secondary" id="counterparty-download-pdf">Download PDF</button></div><div class="counterparty-review-actions" id="counterparty-review-actions"><button type="button" class="secondary" id="counterparty-request-correction">Request Correction</button><button type="button" class="primary" id="counterparty-approve">Approve Contract</button><button type="button" class="primary" id="counterparty-sign" hidden>Sign with UAE PASS</button></div></div>
+    </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="counterparty-sign-dialog" class="share-dialog" aria-labelledby="counterparty-sign-title"><div class="share-dialog-inner"><div class="share-dialog-head"><div><h2 id="counterparty-sign-title">Sign with UAE PASS</h2><p>Confirm the counterparty signing step for this prototype.</p></div><button type="button" class="icon-btn" id="counterparty-close-sign" aria-label="Close">&times;</button></div><p class="request-note">UAE PASS digital signing is not connected. This records a prototype signing event only.</p><div class="form-actions"><button type="button" class="secondary" id="counterparty-cancel-sign">Cancel</button><button type="button" class="primary" id="counterparty-confirm-sign">Confirm Prototype Signature</button></div></div></dialog>
+  <footer class="portal-login-footer"><nav aria-label="Legal links"><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Policy</a></nav><span>© 2026 FNRC Contract Portal</span></footer>
+  <script src="../../js/qrcode.min.js" defer></script>
+  <script src="../../js/contract-qr.js?v=4" defer></script>
+  <script src="../../js/admin-store.js?v=19" defer></script>
+  <script src="../../js/counterparty-review.js?v=13" defer></script>
+  <script src="../../js/sidebar-collapse.js?v=2" defer></script>
+</body>
+</html>

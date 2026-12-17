@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>FNRC | Contract Repository (Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/01-tokens.css">
+  <link rel="stylesheet" href="../../css/02-base.css">
+  <link rel="stylesheet" href="../../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../../css/04-components.css">
+  <link rel="stylesheet" href="../../css/05-workflows.css?v=125">
+  <link rel="stylesheet" href="../../css/06-rtl.css">
+</head>
+<body data-admin-page="repository">
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../../pages/admin/dashboard.html?v=32" aria-label="FNRC Home">
+          <img id="brandLogo" src="../../assets/images/fnrc-logo.png" alt="FNRC" width="109" height="50">
+        </a>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" href="../../pages/admin/dashboard.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <details class="nav-accordion">
+          <summary class="nav-item nav-accordion-toggle"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>User Management</span><svg class="nav-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-submenu">
+          <a class="nav-subitem" href="../../pages/admin/users.html?v=32">Internal Users</a>
+          <a class="nav-subitem" href="../../pages/admin/external-users.html?v=32">External Users</a>
+          <a class="nav-subitem" href="../../pages/admin/employees.html?v=32">Employee Data</a>
+          </div>
+        </details>
+        <a class="nav-item" href="../../pages/admin/roles.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Role &amp; Rights Management</span></a>
+        <a class="nav-item" href="../../pages/admin/workflows.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><span>Workflow Configuration</span></a>
+        <details class="nav-accordion">
+          <summary class="nav-item nav-accordion-toggle"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span><span>Masters</span><svg class="nav-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-submenu">
+          <a class="nav-subitem" data-master-sub="contract-types" href="../../pages/admin/masters.html?v=32#contract-types">Contract Types</a>
+          <a class="nav-subitem" data-master-sub="templates" href="../../pages/admin/masters.html?v=32#templates">Template Management</a>
+          </div>
+        </details>
+        <a class="nav-item" href="../../pages/admin/notifications.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span>Notifications &amp; Alerts</span></a>
+        <a class="nav-item" href="../../pages/admin/settings.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span>System Settings</span></a>
+        <a class="nav-item" href="../../pages/admin/integrations.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span><span>Supplier/Vendor Integration</span></a>
+        <a class="nav-item active" aria-current="page" href="../../pages/admin/repository.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item" href="../../pages/admin/reports.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports &amp; Analytics</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="breadcrumb">
+            <a href="../../pages/admin/dashboard.html?v=32" class="text-link">Home</a> / <strong id="crumb">Contract Repository</strong>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <details class="notif-picker">
+            <summary class="icon-btn notification-btn" aria-label="Notifications" title="Notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </summary>
+            <div class="notif-menu" role="region" aria-label="Notifications">
+              <div class="notif-menu-head"><b>Admin Activity</b><span class="badge">System</span></div>
+              <a class="notif-item" href="../../pages/admin/settings.html?v=32#audit">
+                <div>
+                  <b>Audit Log Active</b>
+                  <p>Review platform events and configuration updates.</p>
+                  <small>Open System Settings →</small>
+                </div>
+              </a>
+            </div>
+          </details>
+
+          <details class="profile-picker">
+            <summary class="profile" title="Switch persona">
+              <span class="avatar">AD</span>
+              <span class="profile-meta">
+                <b id="profileName">Admin</b>
+                <small id="profileDept">Platform Administration</small>
+              </span>
+              <span style="color:#88918a;display:inline-flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="profile-menu" role="menu" aria-label="Select persona">
+              <div class="profile-menu-heading">Switch user role</div>
+              <a role="menuitemradio" aria-checked="false" href="../../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/dg/dashboard.html?v=2"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="true" href="../../pages/admin/dashboard.html?v=32"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/external/contract-review.html"><span class="role-avatar">ES</span><span><b>External Counterparty</b><small>Contract Review</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="content" id="main-content" tabindex="-1">
+        <div class="page-head"><div><h1>Contract Repository</h1></div></div>
+        <section class="section-card">
+          <div class="section-body">
+            <div class="filters hr-request-filters repository-filters">
+              <input id="repository-search" aria-label="Search repository contracts" placeholder="Search contract ID, title, party or request ID">
+              <select id="repository-type" aria-label="Filter by contract type"><option value="">All contract types</option></select>
+              <select id="repository-status" aria-label="Filter by contract status"><option value="">All statuses</option></select>
+            </div>
+            <div class="table-wrap"><table class="data-table repository-table">
+              <thead><tr><th scope="col">Contract ID</th><th scope="col">Contract Name</th><th scope="col">Contract Type</th><th scope="col">Contracting Party</th><th scope="col">Request ID</th><th scope="col">Contract Start Date</th><th scope="col">Contract End Date</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="repository-contract-body"><tr><td colspan="9" class="repository-empty">Loading archived contracts...</td></tr></tbody>
+            </table></div>
+            <p id="repository-message" class="request-note" role="status"></p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="../../js/repository-samples.js?v=4" defer></script>
+  <script src="../../js/repository-archive.js?v=7" defer></script>
+  <script src="../../js/sidebar-collapse.js?v=2" defer></script>
+  <script src="../../js/admin-store.js?v=24" defer></script>
+  <script src="../../js/admin-portal.js?v=32" defer></script>
+</body>
+</html>

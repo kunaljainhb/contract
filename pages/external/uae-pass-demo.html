@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype Access | FNRC Contract Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/01-tokens.css">
+  <link rel="stylesheet" href="../../css/02-base.css">
+  <link rel="stylesheet" href="../../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../../css/04-components.css">
+  <link rel="stylesheet" href="../../css/05-workflows.css?v=88">
+</head>
+<body class="counterparty-page prototype-access-page">
+  <main class="counterparty-main">
+    <section class="counterparty-login"><div class="counterparty-login-card">
+      <img src="../../assets/images/fnrc-logo.png" alt="Fujairah Natural Resources Corporation" class="counterparty-login-logo">
+      <h1>Contract Platform</h1>
+      <form id="counterparty-prototype-login" class="counterparty-prototype-login">
+        <p>Prototype access</p>
+        <label class="form-label" for="counterparty-id">Emirates ID *</label>
+        <input class="field-control" id="counterparty-id" autocomplete="off" placeholder="e.g. 111 or 784-1990-1000001-1" required>
+        <label class="form-label" for="counterparty-email" style="margin-top:10px">Official Email ID (UAE PASS response)</label>
+        <input class="field-control" id="counterparty-email" type="email" autocomplete="off" placeholder="Optional for demo, e.g. sara.ali@fnrc.gov.ae">
+        <p class="request-note">Demo IDs: 784-1990-1000001-1 (Legal Officer) · External Counterparty: 784202600000001<br>Unassigned IDs (e.g. 111) are added to Admin → User Management as Inactive until a role is assigned.</p>
+        <button class="primary" type="submit">Continue</button>
+      </form>
+      <p id="counterparty-error" class="request-note" role="alert"></p>
+      <p style="margin-top:10px"><a class="text-link" href="../admin/users.html?v=30">Open Admin → User Management</a></p>
+    </div></section>
+  </main>
+  <footer class="portal-login-footer"><nav aria-label="Legal links"><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Policy</a></nav><span>© 2026 FNRC Contract Portal</span></footer>
+  <script src="../../js/admin-store.js?v=19" defer></script>
+  <script src="../../js/prototype-counterparty-access.js?v=9" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNRC | Reports (Head of Legal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/01-tokens.css">
+  <link rel="stylesheet" href="../../css/02-base.css">
+  <link rel="stylesheet" href="../../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../../css/04-components.css">
+  <link rel="stylesheet" href="../../css/05-workflows.css">
+  <link rel="stylesheet" href="../../css/06-rtl.css">
+</head>
+<body>
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../../pages/head-of-legal/dashboard.html" aria-label="FNRC Home">
+          <img id="brandLogo" src="../../assets/images/fnrc-logo.png" alt="FNRC" width="109" height="50">
+        </a>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" href="../../pages/head-of-legal/dashboard.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <a class="nav-item" href="../../pages/head-of-legal/contracts.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Contracts</span></a>
+        <a class="nav-item" href="../../pages/head-of-legal/repository.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item active" aria-current="page" href="../../pages/head-of-legal/reports.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports</span></a>
+      </nav>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="breadcrumb">
+            <a href="../../pages/head-of-legal/dashboard.html" class="text-link">Home</a> / <strong id="crumb">Reports</strong>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <details class="notif-picker">
+            <summary class="icon-btn notification-btn" aria-label="Notifications" title="Notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </summary>
+            <div class="notif-menu" role="region" aria-label="Notifications">
+              <div class="notif-menu-head"><b>Notifications</b><span class="badge amber">1 pending</span></div>
+              <a class="notif-item unread" href="../../pages/head-of-legal/dashboard.html">
+                <span class="notif-dot-inline"></span>
+                <div>
+                  <b>Pending review item</b>
+                  <p>Contract items are awaiting your action in the queue.</p>
+                  <small>Today · Open workspace</small>
+                </div>
+              </a>
+            </div>
+          </details>
+
+          <details class="profile-picker">
+            <summary class="profile" title="Switch persona">
+              <span class="avatar">HL</span>
+              <span class="profile-meta">
+                <b id="profileName">Head of Legal</b>
+                <small id="profileDept">Legal Department</small>
+              </span>
+              <span style="color:#88918a;display:inline-flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="profile-menu" role="menu" aria-label="Select persona">
+              <div class="profile-menu-heading">Switch user role</div>
+              <a role="menuitemradio" aria-checked="false" href="../../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="true" href="../../pages/head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/dg/dashboard.html?v=2"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/admin/dashboard.html?v=32"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/external/contract-review.html"><span class="role-avatar">ES</span><span><b>External Counterparty</b><small>Contract Review</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="content" id="main-content" tabindex="-1">
+        <div class="page-head"><div><h1>Reports</h1><div class="subtitle">Departmental contract metrics and turnaround summaries.</div></div></div>
+        <section class="section-card">
+          <div class="section-title"><div><h2>Portfolio summary</h2></div></div>
+          <div class="section-body">
+            <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Metric</th><th scope="col">Count</th></tr></thead><tbody><tr><td>Active contracts</td><td>128</td></tr><tr><td>Pending Head of Legal review</td><td>2</td></tr><tr><td>Expiring in 90 days</td><td>6</td></tr></tbody></table></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="../../js/table-columns.js" defer></script>
+  <script src="../../js/sidebar-collapse.js?v=2" defer></script>
+</body>
+</html>

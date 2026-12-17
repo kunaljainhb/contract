@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>FNRC | System Settings (Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/01-tokens.css">
+  <link rel="stylesheet" href="../../css/02-base.css">
+  <link rel="stylesheet" href="../../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../../css/04-components.css">
+  <link rel="stylesheet" href="../../css/05-workflows.css?v=117">
+  <link rel="stylesheet" href="../../css/06-rtl.css">
+</head>
+<body data-admin-page="settings">
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../../pages/admin/dashboard.html?v=32" aria-label="FNRC Home">
+          <img id="brandLogo" src="../../assets/images/fnrc-logo.png" alt="FNRC" width="109" height="50">
+        </a>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" href="../../pages/admin/dashboard.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <details class="nav-accordion">
+          <summary class="nav-item nav-accordion-toggle"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>User Management</span><svg class="nav-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-submenu">
+          <a class="nav-subitem" href="../../pages/admin/users.html?v=32">Internal Users</a>
+          <a class="nav-subitem" href="../../pages/admin/external-users.html?v=32">External Users</a>
+          <a class="nav-subitem" href="../../pages/admin/employees.html?v=32">Employee Data</a>
+          </div>
+        </details>
+        <a class="nav-item" href="../../pages/admin/roles.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Role &amp; Rights Management</span></a>
+        <a class="nav-item" href="../../pages/admin/workflows.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><span>Workflow Configuration</span></a>
+        <details class="nav-accordion">
+          <summary class="nav-item nav-accordion-toggle"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span><span>Masters</span><svg class="nav-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-submenu">
+          <a class="nav-subitem" data-master-sub="contract-types" href="../../pages/admin/masters.html?v=32#contract-types">Contract Types</a>
+          <a class="nav-subitem" data-master-sub="templates" href="../../pages/admin/masters.html?v=32#templates">Template Management</a>
+          </div>
+        </details>
+        <a class="nav-item" href="../../pages/admin/notifications.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span>Notifications &amp; Alerts</span></a>
+        <a class="nav-item active" aria-current="page" href="../../pages/admin/settings.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span>System Settings</span></a>
+        <a class="nav-item" href="../../pages/admin/integrations.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span><span>Supplier/Vendor Integration</span></a>
+        <a class="nav-item" href="../../pages/admin/repository.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item" href="../../pages/admin/reports.html?v=32"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports &amp; Analytics</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="breadcrumb">
+            <a href="../../pages/admin/dashboard.html?v=32" class="text-link">Home</a> / <strong id="crumb">System Settings</strong>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <details class="notif-picker">
+            <summary class="icon-btn notification-btn" aria-label="Notifications" title="Notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </summary>
+            <div class="notif-menu" role="region" aria-label="Notifications">
+              <div class="notif-menu-head"><b>Admin Activity</b><span class="badge">System</span></div>
+              <a class="notif-item" href="../../pages/admin/settings.html?v=32#audit">
+                <div>
+                  <b>Audit Log Active</b>
+                  <p>Review platform events and configuration updates.</p>
+                  <small>Open System Settings →</small>
+                </div>
+              </a>
+            </div>
+          </details>
+
+          <details class="profile-picker">
+            <summary class="profile" title="Switch persona">
+              <span class="avatar">AD</span>
+              <span class="profile-meta">
+                <b id="profileName">Admin</b>
+                <small id="profileDept">Platform Administration</small>
+              </span>
+              <span style="color:#88918a;display:inline-flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="profile-menu" role="menu" aria-label="Select persona">
+              <div class="profile-menu-heading">Switch user role</div>
+              <a role="menuitemradio" aria-checked="false" href="../../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/dg/dashboard.html?v=2"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="true" href="../../pages/admin/dashboard.html?v=32"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../../pages/external/contract-review.html"><span class="role-avatar">ES</span><span><b>External Counterparty</b><small>Contract Review</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="content" id="main-content" tabindex="-1">
+        <div class="page-head">
+          <div><h1>System Settings</h1></div>
+          <div class="page-toolbar"><button type="button" class="secondary" id="admin-reset-defaults">Reset Defaults</button></div>
+        </div>
+
+        <div class="sys-config-stack">
+          <!-- 1. Email Layout Configuration -->
+          <section class="section-card">
+            <div class="section-title">
+              <div>
+                <h2>Email Layout Configuration</h2>
+                <p class="sys-card-head-sub">Manage the global email header and footer applied to all outgoing system emails.</p>
+              </div>
+            </div>
+            <form class="section-body" id="cfg-email-layout-form">
+              <div class="sys-email-layout">
+                <div class="sys-email-editors">
+                  <div>
+                    <label class="sys-field-label" for="set-email-header">Common Email Header (English)</label>
+                    <div class="sys-rte-box">
+                      <div class="sys-rte-toolbar" role="toolbar" aria-label="Email header formatting" data-rte-target="set-email-header">
+                        <button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+                        <button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+                        <button type="button" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+                        <button type="button" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+                        <span class="sys-rte-sep"></span>
+                        <button type="button" data-cmd="justifyLeft" title="Align left" aria-label="Align left">L</button>
+                        <button type="button" data-cmd="justifyCenter" title="Align center" aria-label="Align center">C</button>
+                        <button type="button" data-cmd="justifyRight" title="Align right" aria-label="Align right">R</button>
+                        <span class="sys-rte-sep"></span>
+                        <button type="button" data-cmd="createLink" title="Insert link" aria-label="Insert link">Link</button>
+                        <button type="button" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">Tx</button>
+                      </div>
+                      <div id="set-email-header" class="sys-rte-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Common Email Header (English)"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="sys-field-label" for="set-email-footer">Common Email Footer (English)</label>
+                    <div class="sys-rte-box">
+                      <div class="sys-rte-toolbar" role="toolbar" aria-label="Email footer formatting" data-rte-target="set-email-footer">
+                        <button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+                        <button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+                        <button type="button" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+                        <button type="button" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+                        <span class="sys-rte-sep"></span>
+                        <button type="button" data-cmd="justifyLeft" title="Align left" aria-label="Align left">L</button>
+                        <button type="button" data-cmd="justifyCenter" title="Align center" aria-label="Align center">C</button>
+                        <button type="button" data-cmd="justifyRight" title="Align right" aria-label="Align right">R</button>
+                        <span class="sys-rte-sep"></span>
+                        <button type="button" data-cmd="createLink" title="Insert link" aria-label="Insert link">Link</button>
+                        <button type="button" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">Tx</button>
+                      </div>
+                      <div id="set-email-footer" class="sys-rte-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Common Email Footer (English)"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sys-preview-col">
+                  <span class="sys-field-label">Live Preview</span>
+                  <div class="sys-preview-shell">
+                    <div class="sys-preview-email">
+                      <div class="sys-preview-header" id="set-email-preview-header"></div>
+                      <div class="sys-preview-body">
+                        <div class="sys-preview-meta-box">
+                          <div class="sys-preview-meta-row"><strong>Reference: CTR-2026-0148</strong><span class="badge blue">Awaiting Review</span></div>
+                          <div class="sys-preview-meta-row"><span>Agreement: Road Rehabilitation &amp; Asphalt Works</span></div>
+                        </div>
+                        <p style="margin:0 0 8px;"><strong>Dear Counterparty,</strong></p>
+                        <p style="margin:0 0 8px;color:#4a554d;">Your contract draft <strong>CTR-2026-0148</strong> has been prepared and approved by Legal for your review and UAE PASS authentication.</p>
+                        <span class="sys-preview-cta">Review Contract</span>
+                        <p style="margin:6px 0 0;color:#627066;font-size:11px;">Please inspect all clauses and confirm your acceptance or submit remarks prior to link expiry.</p>
+                      </div>
+                      <div class="sys-preview-footer" id="set-email-preview-footer"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+
+          <!-- 2. SMS Configuration -->
+          <section class="section-card">
+            <div class="section-title"><div><h2>SMS Configuration</h2></div></div>
+            <form class="section-body" id="cfg-sms-form">
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="set-sms-url">API Base URL <span class="sys-req">*</span></label><input id="set-sms-url" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-sms-sender">Sender ID <span class="sys-req">*</span></label><input id="set-sms-sender" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-sms-user">Username <span class="sys-req">*</span></label><input id="set-sms-user" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-sms-pass">Password <span class="sys-req">*</span></label><input id="set-sms-pass" type="password" class="field-control" autocomplete="off" required></div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+
+          <!-- 3. Email Configuration -->
+          <section class="section-card">
+            <div class="section-title"><div><h2>Email Configuration</h2></div></div>
+            <form class="section-body" id="cfg-smtp-form">
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="set-smtp-host">SMTP Host Server <span class="sys-req">*</span></label><input id="set-smtp-host" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-smtp-port">SMTP Port <span class="sys-req">*</span></label><input id="set-smtp-port" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-smtp-user">SMTP Username / Email <span class="sys-req">*</span></label><input id="set-smtp-user" type="email" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-smtp-pass">SMTP Password <span class="sys-req">*</span></label><input id="set-smtp-pass" type="password" class="field-control" autocomplete="off" required></div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+
+          <!-- 4. AI Configuration -->
+          <section class="section-card">
+            <div class="section-title"><div><h2>AI Configuration</h2></div></div>
+            <form class="section-body" id="cfg-ai-form">
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="set-ai-endpoint">AI Endpoint <span class="sys-req">*</span></label><input id="set-ai-endpoint" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-ai-key">AI API Key <span class="sys-req">*</span></label><input id="set-ai-key" type="password" class="field-control" autocomplete="off" required></div>
+                <div class="form-field"><label class="form-label" for="set-ai-deploy">AI Deployment Name <span class="sys-req">*</span></label><input id="set-ai-deploy" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-ai-tokens">AI Max Output Token Count <span class="sys-req">*</span></label><input id="set-ai-tokens" type="number" min="256" max="128000" class="field-control" required></div>
+                <div class="form-field full">
+                  <span class="form-label">AI Features</span>
+                  <label class="sys-switch-bar share-expiry-toggle" for="set-ai-on">
+                    <span>Enable AI Clause &amp; Contract Review Assistance</span>
+                    <input id="set-ai-on" type="checkbox">
+                    <span class="share-switch" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+
+          <!-- 5. UAE Pass Configuration -->
+          <section class="section-card">
+            <div class="section-title"><div><h2>UAE Pass Configuration</h2></div></div>
+            <form class="section-body" id="cfg-uaepass-form">
+              <div class="form-grid form-grid-3">
+                <div class="form-field"><label class="form-label" for="set-uaepass-url">UAE Pass URL <span class="sys-req">*</span></label><input id="set-uaepass-url" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-uaepass-client">Client ID <span class="sys-req">*</span></label><input id="set-uaepass-client" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-uaepass-secret">Client Secret <span class="sys-req">*</span></label><input id="set-uaepass-secret" type="password" class="field-control" autocomplete="off" required></div>
+              </div>
+              <div class="form-grid" style="margin-top:14px">
+                <div class="form-field"><label class="form-label" for="set-uaepass-env">Environment</label><select id="set-uaepass-env" class="field-control"><option>Staging / UAE PASS Sandbox</option><option>Production UAE PASS</option></select></div>
+                <div class="form-field">
+                  <span class="form-label">Signing &amp; E-Seal Controls</span>
+                  <div class="sys-switch-grid sys-switch-grid-2" style="margin-bottom:0">
+                    <label class="sys-switch-bar share-expiry-toggle" for="set-uaepass-on">
+                      <span>Enable UAE PASS Signing</span>
+                      <input id="set-uaepass-on" type="checkbox">
+                      <span class="share-switch" aria-hidden="true"></span>
+                    </label>
+                    <label class="sys-switch-bar share-expiry-toggle" for="set-eseal-on">
+                      <span>Enable Automatic FNRC E-Seal</span>
+                      <input id="set-eseal-on" type="checkbox">
+                      <span class="share-switch" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+
+          <!-- 6. QR Code Verification Coverage -->
+          <section class="section-card">
+            <div class="section-title">
+              <div>
+                <h2>QR Code Verification &amp; Archival Coverage</h2>
+                <p class="sys-card-head-sub">Configure public QR authenticity verification blocks, validation coverage, and redundant storage targets.</p>
+              </div>
+            </div>
+            <form class="section-body" id="cfg-qr-form">
+              <div class="sys-switch-grid">
+                <label class="sys-switch-bar share-expiry-toggle" for="set-qr-on">
+                  <span>Enable Public QR Verification</span>
+                  <input id="set-qr-on" type="checkbox">
+                  <span class="share-switch" aria-hidden="true"></span>
+                </label>
+                <label class="sys-switch-bar share-expiry-toggle" for="set-local-on">
+                  <span>Local Server Mirror Sync</span>
+                  <input id="set-local-on" type="checkbox">
+                  <span class="share-switch" aria-hidden="true"></span>
+                </label>
+                <label class="sys-switch-bar share-expiry-toggle" for="set-cloud-on">
+                  <span>Cloud Redundancy Sync</span>
+                  <input id="set-cloud-on" type="checkbox">
+                  <span class="share-switch" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="set-qr-url">QR Verification Base URL <span class="sys-req">*</span></label><input id="set-qr-url" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-qr-coverage">QR Verification Coverage <span class="sys-req">*</span></label><select id="set-qr-coverage" class="field-control"><option>Executed &amp; E-Sealed Contracts Only</option><option>All Approved, Signed &amp; E-Sealed Contracts</option><option>All Contract Versions &amp; Amendments</option></select></div>
+                <div class="form-field"><label class="form-label" for="set-qr-hash">QR Signature Digest Mode</label><select id="set-qr-hash" class="field-control"><option>SHA-256 + UAE PASS Digital Digest</option><option>HMAC-SHA256 Signed Payload</option></select></div>
+                <div class="form-field"><label class="form-label" for="set-qr-policy">QR Validation Retention Policy</label><select id="set-qr-policy" class="field-control"><option>Permanent (Matches Contract Lifecycle)</option><option>Active + Archived Contracts Only</option></select></div>
+                <div class="form-field"><label class="form-label" for="set-local-path">Local Archive Path</label><input id="set-local-path" class="field-control"></div>
+                <div class="form-field"><label class="form-label" for="set-cloud-bucket">Cloud Storage Bucket</label><input id="set-cloud-bucket" class="field-control"></div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+
+          <!-- 7. Supplier/Vendor Integration Configuration -->
+          <section class="section-card">
+            <div class="section-title">
+              <div>
+                <h2>Supplier/Vendor Integration Configuration</h2>
+                <p class="sys-card-head-sub">Configure the Supplier/Vendor Portal intake endpoint, authentication credentials, and automated Legal request creation.</p>
+              </div>
+              <a class="secondary btn-sm" href="../../pages/admin/integrations.html?v=32">Mappings &amp; Sync History</a>
+            </div>
+            <form class="section-body" id="cfg-supplier-form">
+              <div class="sys-switch-grid sys-switch-grid-2">
+                <label class="sys-switch-bar share-expiry-toggle" for="set-sup-on">
+                  <span>Enable Supplier/Vendor Portal Integration</span>
+                  <input id="set-sup-on" type="checkbox">
+                  <span class="share-switch" aria-hidden="true"></span>
+                </label>
+                <label class="sys-switch-bar share-expiry-toggle" for="set-sup-auto">
+                  <span>Auto-Create Legal Request Drafts</span>
+                  <input id="set-sup-auto" type="checkbox">
+                  <span class="share-switch" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="set-sup-url">Inbound API Endpoint URL <span class="sys-req">*</span></label><input id="set-sup-url" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-sup-secret">Webhook Secret / Client Token <span class="sys-req">*</span></label><input id="set-sup-secret" type="password" class="field-control" autocomplete="off" required></div>
+                <div class="form-field"><label class="form-label" for="set-sup-auth">Authentication Method <span class="sys-req">*</span></label><input id="set-sup-auth" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-sup-freq">Sync Schedule <span class="sys-req">*</span></label><input id="set-sup-freq" class="field-control" required></div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+              <hr class="sys-sync-divider">
+              <div class="sys-sync-footer">
+                <div class="sys-sync-left">
+                  <button type="button" class="secondary" id="set-sup-sync-now">Test &amp; Sync Now</button>
+                  <span class="sys-sync-meta">Last Sync Time: <strong id="set-sup-last-sync">—</strong></span>
+                </div>
+                <div class="sys-sync-right">
+                  <span class="badge green" id="set-sup-badge"><span class="badge-dot"></span>Connected</span>
+                  <span id="set-sup-summary">Vendor intake endpoint ready</span>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- 8. ERP Employee Sync -->
+          <section class="section-card">
+            <div class="section-title">
+              <div>
+                <h2>ERP Employee Sync</h2>
+                <p class="sys-card-head-sub">Configure the external sync API endpoint and synchronize employee records into the internal Employee Data master table.</p>
+              </div>
+            </div>
+            <form class="section-body" id="cfg-erp-form">
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="set-erp-emp-url">ERP Employee API URL <span class="sys-req">*</span></label><input id="set-erp-emp-url" class="field-control" required></div>
+                <div class="form-field"><label class="form-label" for="set-erp-login-url">ERP Employee Login API URL <span class="sys-req">*</span></label><input id="set-erp-login-url" class="field-control" required></div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+              <hr class="sys-sync-divider">
+              <div class="sys-sync-footer">
+                <div class="sys-sync-left">
+                  <button type="button" class="primary" id="set-erp-sync-now">Sync Employees</button>
+                  <span class="sys-sync-meta">Last Sync Time: <strong id="set-erp-last-sync">—</strong></span>
+                </div>
+                <div class="sys-sync-right">
+                  <span class="badge green" id="set-erp-status"><span class="badge-dot"></span>Completed</span>
+                  <span id="set-erp-count">Synced 0 employee records</span>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- 9. Document Expiry Threshold -->
+          <section class="section-card">
+            <div class="section-title">
+              <div><h2>Document Expiry Threshold</h2></div>
+            </div>
+            <form class="section-body" id="cfg-expiry-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="set-doc-expiry-days">Document Expiry Threshold (Days) <span class="sys-req">*</span></label>
+                  <input id="set-doc-expiry-days" type="number" min="1" max="365" class="field-control" placeholder="30" required>
+                </div>
+              </div>
+              <div class="sys-card-actions"><button type="submit" class="primary">Update</button></div>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../js/table-columns.js" defer></script>
+  <script src="../../js/sidebar-collapse.js?v=2" defer></script>
+  <script src="../../js/admin-store.js?v=24" defer></script>
+  <script src="../../js/admin-portal.js?v=33" defer></script>
+</body>
+</html>

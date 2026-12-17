@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNRC | Archived Contract</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../css/04-components.css">
+  <link rel="stylesheet" href="../css/05-workflows.css?v=124">
+</head>
+<body>
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar">
+      <div class="brand"><a id="archive-brand-link" href="repository.html"><img src="../assets/images/fnrc-logo.png" alt="Fujairah Natural Resources Corporation" width="109" height="50"></a></div>
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" id="archive-dashboard-link" href="../index.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <a class="nav-item" id="archive-request-link" href="requests.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span>Contract Request</span></a>
+        <a class="nav-item" id="archive-contracts-link" href="contracts.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Contracts</span></a>
+        <a class="nav-item active" aria-current="page" id="archive-repository-link" href="repository.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item" id="archive-reports-link" href="reports.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports</span></a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="top-left"><div class="breadcrumb"><a id="archive-breadcrumb-link" href="repository.html">Contract Repository</a><span>/</span><strong>Contract Details</strong></div></div></header>
+      <section class="content" id="main-content" tabindex="-1">
+        <div class="page-head"><div><h1 id="archive-title">Archived Contract</h1></div><div class="page-toolbar"><a class="secondary" id="archive-back" href="repository.html">← Back to Contract Repository</a></div></div>
+        <p id="archive-error" class="request-note" role="alert"></p>
+        <div id="archive-content" hidden>
+          <section class="archive-overview" aria-label="Contract summary">
+            <div class="archive-overview-head">
+              <div><small>Contract ID</small><strong id="archive-id"></strong></div>
+              <span class="badge green archive-overview-status" id="archive-status"></span>
+            </div>
+            <div class="archive-overview-grid" id="archive-overview-grid">
+              <div><small>Contract Name</small><b id="archive-name"></b></div>
+              <div><small>Contract Type</small><b id="archive-type"></b></div>
+              <div><small>Contracting Party</small><b id="archive-party"></b></div>
+              <div><small>Request ID</small><b id="archive-request"></b></div>
+              <div><small>Contract Start Date</small><b id="archive-start"></b></div>
+              <div><small>Contract End Date</small><b id="archive-end"></b></div>
+            </div>
+          </section>
+          <section class="section-card archive-docs-card" id="archive-attachments-card" hidden>
+            <div class="section-title"><h2>Attached Contract Documents</h2></div>
+            <div class="section-body">
+              <div id="archive-attachments" class="archive-docs-list"></div>
+            </div>
+          </section>
+          <section class="section-card counterparty-document-card"><div class="section-title"><h2>Contract Document</h2></div><div class="draft-document-surface"><div id="archive-document" class="a4-page contract-draft-page" aria-label="Archived contract document"></div></div></section>
+          <div class="form-actions draft-actions archive-document-actions"><button type="button" class="secondary" id="archive-download">Download PDF</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/qrcode.min.js" defer></script>
+  <script src="../js/contract-qr.js?v=4" defer></script>
+  <script src="../js/repository-samples.js?v=4" defer></script>
+  <script src="../js/archive-document.js?v=12" defer></script>
+  <script src="../js/sidebar-collapse.js?v=2" defer></script>
+</body>
+</html>

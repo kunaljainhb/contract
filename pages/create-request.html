@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FNRC | New Request (Legal Officer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css?v=3">
+  <link rel="stylesheet" href="../css/04-components.css">
+  <link rel="stylesheet" href="../css/05-workflows.css?v=108">
+  <link rel="stylesheet" href="../css/06-rtl.css">
+</head>
+<body>
+  <div class="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../index.html" aria-label="FNRC Home">
+          <img id="brandLogo" src="../assets/images/fnrc-logo.png" alt="FNRC" width="109" height="50">
+        </a>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Primary navigation">
+        <a class="nav-item" href="../index.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a>
+        <a class="nav-item active" aria-current="page" href="../pages/requests.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span>Contract Request</span></a>
+        <a class="nav-item" href="../pages/contracts.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Contracts</span></a>
+        <a class="nav-item" href="../pages/repository.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>Contract Repository</span></a>
+        <a class="nav-item" href="../pages/reports.html"><span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><span>Reports</span></a>
+      </nav>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="breadcrumb">
+            <a href="../index.html" class="text-link">Home</a> / <strong id="crumb">New Request</strong>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <details class="notif-picker">
+            <summary class="icon-btn notification-btn" aria-label="Notifications" title="Notifications">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </summary>
+            <div class="notif-menu" role="region" aria-label="Notifications">
+              <div class="notif-menu-head"><b>Notifications</b><span class="badge amber">1 pending</span></div>
+              <a class="notif-item unread" href="../index.html">
+                <span class="notif-dot-inline"></span>
+                <div>
+                  <b>Pending review item</b>
+                  <p>Contract items are awaiting your action in the queue.</p>
+                  <small>Today · Open workspace</small>
+                </div>
+              </a>
+            </div>
+          </details>
+
+          <details class="profile-picker">
+            <summary class="profile" title="Switch persona">
+              <span class="avatar">LO</span>
+              <span class="profile-meta">
+                <b id="profileName">Legal Officer</b>
+                <small id="profileDept">Legal Department</small>
+              </span>
+              <span style="color:#88918a;display:inline-flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="profile-menu" role="menu" aria-label="Select persona">
+              <div class="profile-menu-heading">Switch user role</div>
+              <a role="menuitemradio" aria-checked="true" href="../index.html"><span class="role-avatar">LO</span><span><b>Legal Officer</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/head-of-legal/dashboard.html"><span class="role-avatar">HL</span><span><b>Head of Legal</b><small>Legal Department</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/dg/dashboard.html"><span class="role-avatar">DG</span><span><b>GM / DG</b><small>Office of the Director General</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/hr/dashboard.html"><span class="role-avatar">HR</span><span><b>HR</b><small>Human Resources</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/admin/dashboard.html?v=32"><span class="role-avatar">AD</span><span><b>Admin</b><small>Platform Administration</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+              <a role="menuitemradio" aria-checked="false" href="../pages/external/contract-review.html"><span class="role-avatar">ES</span><span><b>External Counterparty</b><small>Contract Review</small></span><svg aria-hidden="true" class="role-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="content hr-create-content" id="main-content" tabindex="-1">
+        <div class="page-head">
+          <div><h1>New Contract Request</h1></div>
+          <div class="page-toolbar"><a class="secondary" href="requests.html">&larr; Back to Contract Request</a></div>
+        </div>
+        <div class="workflow-wrap">
+          <form class="hr-form-shell" method="post">
+            <section class="section-card hr-request-section" id="contract-type" aria-labelledby="hr-contract-type-heading">
+              <div class="section-body">
+              <!-- 1b. 5 Contract Options (Employment Agreement auto-selected) -->
+              <h2 class="form-section-title" id="hr-contract-type-heading">Contract type *</h2>
+              <div class="contract-type-grid" role="radiogroup" aria-labelledby="hr-contract-type-heading">
+                <label class="contract-type-card">
+                  <input type="radio" name="contractType" value="Employment Agreement" checked>
+                  <div class="contract-type-head">
+                    <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                  </div>
+                  <b>Employment Agreement</b>
+                </label>
+
+                <label class="contract-type-card">
+                  <input type="radio" name="contractType" value="Asphalt Contract">
+                  <div class="contract-type-head">
+                    <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+                  </div>
+                  <b>Asphalt Contract</b>
+                </label>
+
+                <label class="contract-type-card">
+                  <input type="radio" name="contractType" value="Construction Contract">
+                  <div class="contract-type-head">
+                    <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+                  </div>
+                  <b>Construction Contract</b>
+                </label>
+
+                <label class="contract-type-card">
+                  <input type="radio" name="contractType" value="Consultancy Agreement">
+                  <div class="contract-type-head">
+                    <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg></span>
+                  </div>
+                  <b>Consultancy Agreement</b>
+                </label>
+
+                <label class="contract-type-card">
+                  <input type="radio" name="contractType" value="Site Usage Agreement">
+                  <div class="contract-type-head">
+                    <span class="contract-type-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></span>
+                  </div>
+                  <b>Site Usage Agreement</b>
+                </label>
+              </div>
+              <div class="legal-contract-title-field">
+                <label class="form-label" for="legal-contract-title">Contract Title *</label>
+                <input id="legal-contract-title" class="field-control" name="Contract Title" type="text" placeholder="Enter contract title" required>
+              </div>
+              </div>
+            </section>
+
+            <section class="section-card hr-request-section" id="employee-details" aria-labelledby="hr-emp-heading">
+              <div class="section-body">
+              <!-- 1c. Employee Directory Selection + Prefilled Master Data -->
+              <div class="hr-employee-row">
+                <label class="form-section-title" id="hr-emp-heading" for="hr-employee-search">Select employee *</label>
+                <div class="hr-employee-picker">
+                  <div class="hr-employee-combobox">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+                    <input id="hr-employee-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hr-employee-results" autocomplete="off" placeholder="Search employee code or name" required>
+                    <button class="hr-employee-toggle" type="button" aria-label="Show employees">⌄</button>
+                  </div>
+                  <div class="hr-employee-results" id="hr-employee-results" role="listbox" hidden>
+                    <button type="button" role="option" data-employee-id="EMP-10024" data-employee-name="Aisha Mohammed"><strong>EMP-10024</strong><span>Aisha Mohammed</span></button>
+                    <button type="button" role="option" data-employee-id="EMP-10031" data-employee-name="Omar Hassan"><strong>EMP-10031</strong><span>Omar Hassan</span></button>
+                    <button type="button" role="option" data-employee-id="EMP-10042" data-employee-name="Sara Khalid"><strong>EMP-10042</strong><span>Sara Khalid</span></button>
+                    <button type="button" role="option" data-employee-id="EMP-10058" data-employee-name="Tariq Al Mansoori"><strong>EMP-10058</strong><span>Tariq Al Mansoori</span></button>
+                    <p class="hr-employee-empty" hidden>No matching employees</p>
+                  </div>
+                  <input id="hr-employee" type="hidden" name="employeeId">
+                </div>
+              </div>
+
+              <div class="emp-prefill-panel emp-10024" data-employee-id="EMP-10024">
+                <div class="form-grid">
+                  <div class="form-field"><label class="form-label" for="emp10024-name">Employee name as per passport</label><input id="emp10024-name" class="field-control hr-readonly" value="Aisha Mohammed" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10024-nat">Nationality</label><input id="emp10024-nat" class="field-control hr-readonly" value="UAE" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10024-eid">Emirates ID</label><input id="emp10024-eid" class="field-control hr-readonly" value="784-1992-4418201-1" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10024-email">Email address</label><input id="emp10024-email" class="field-control hr-readonly" value="aisha.m@fnrc.gov.ae" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10024-mobile">Mobile number</label><input id="emp10024-mobile" class="field-control hr-readonly" value="+971 50 482 1900" readonly></div>
+                </div>
+              </div>
+
+              <div class="emp-prefill-panel emp-10031" data-employee-id="EMP-10031">
+                <div class="form-grid">
+                  <div class="form-field"><label class="form-label" for="emp10031-name">Employee name as per passport</label><input id="emp10031-name" class="field-control hr-readonly" value="Omar Hassan" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10031-nat">Nationality</label><input id="emp10031-nat" class="field-control hr-readonly" value="Egypt" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10031-eid">Emirates ID</label><input id="emp10031-eid" class="field-control hr-readonly" value="784-1989-7731904-2" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10031-email">Email address</label><input id="emp10031-email" class="field-control hr-readonly" value="omar.h@fnrc.gov.ae" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10031-mobile">Mobile number</label><input id="emp10031-mobile" class="field-control hr-readonly" value="+971 55 319 4420" readonly></div>
+                </div>
+              </div>
+
+              <div class="emp-prefill-panel emp-10042" data-employee-id="EMP-10042">
+                <div class="form-grid">
+                  <div class="form-field"><label class="form-label" for="emp10042-name">Employee name as per passport</label><input id="emp10042-name" class="field-control hr-readonly" value="Sara Khalid" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10042-nat">Nationality</label><input id="emp10042-nat" class="field-control hr-readonly" value="UAE" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10042-eid">Emirates ID</label><input id="emp10042-eid" class="field-control hr-readonly" value="784-1994-6120498-3" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10042-email">Email address</label><input id="emp10042-email" class="field-control hr-readonly" value="sara.k@fnrc.gov.ae" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10042-mobile">Mobile number</label><input id="emp10042-mobile" class="field-control hr-readonly" value="+971 52 801 7741" readonly></div>
+                </div>
+              </div>
+
+              <div class="emp-prefill-panel emp-10058" data-employee-id="EMP-10058">
+                <div class="form-grid">
+                  <div class="form-field"><label class="form-label" for="emp10058-name">Employee name as per passport</label><input id="emp10058-name" class="field-control hr-readonly" value="Tariq Al Mansoori" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10058-nat">Nationality</label><input id="emp10058-nat" class="field-control hr-readonly" value="UAE" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10058-eid">Emirates ID</label><input id="emp10058-eid" class="field-control hr-readonly" value="784-1987-9045123-4" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10058-email">Email address</label><input id="emp10058-email" class="field-control hr-readonly" value="tariq.m@fnrc.gov.ae" readonly></div>
+                  <div class="form-field"><label class="form-label" for="emp10058-mobile">Mobile number</label><input id="emp10058-mobile" class="field-control hr-readonly" value="+971 50 912 6630" readonly></div>
+                </div>
+              </div>
+
+              </div>
+            </section>
+
+            <div id="contract-fields"></div>
+            <p role="alert" id="request-error"></p>
+              <div class="form-actions">
+                <div class="form-actions-group">
+                  <a class="secondary" href="requests.html">Cancel</a>
+                  <button type="button" class="secondary" id="save-draft">Save draft</button>
+                  <button type="submit" class="primary">Submit request</button>
+                </div>
+              </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/hr-employee-select.js?v=3" defer></script>
+  <script src="../js/hr-requests.js?v=78" defer></script>
+  <script src="../js/sidebar-collapse.js?v=2" defer></script>
+</body>
+</html>
